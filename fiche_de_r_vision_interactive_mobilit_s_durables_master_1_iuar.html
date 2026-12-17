@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Révision Master 1 — Mobilités Durables (IUAR)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js pour les graphiques interactifs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles utilitaires légers pour les transitions et l'impression */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 2000px;
+            opacity: 1;
+        }
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+        .accordion-chevron {
+            transition: transform 0.25s ease;
+        }
+        /* Scrollbar discrète */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media print {
+            aside, #mobile-header, .no-print { display: none !important; }
+            .page-section { display: block !important; page-break-after: always; }
+            main { margin-left: 0 !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- EN-TÊTE MOBILE -->
+    <header id="mobile-header" class="lg:hidden sticky top-0 z-40 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+        <div class="flex items-center gap-2">
+            <span class="bg-blue-600 text-white font-bold text-xs px-2 py-1 rounded-md">M1 IUAR</span>
+            <h1 class="font-bold text-sm truncate">Mobilités Durables — Fiche</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 focus:outline-none" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </header>
+
+    <!-- TIROIR MOBILE (OVERLAY) -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/60 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+    <div class="flex min-h-screen">
+        <!-- SIDEBAR DE NAVIGATION -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-slate-900 text-slate-100 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl overflow-y-auto">
+            <div>
+                <!-- En-tête Sidebar -->
+                <div class="p-5 border-b border-slate-800">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            Master 1 Urbanisme • 2026-2027
+                        </span>
+                        <button id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-white p-1">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <h2 class="text-lg font-extrabold text-white mt-3 leading-tight">Mobilités Durables</h2>
+                    <p class="text-xs text-slate-400 mt-1">F. Hernandez & N. Clabaux<br>Univ. Gustave Eiffel / IUAR</p>
+
+                    <!-- Barre de progression de révision -->
+                    <div class="mt-4">
+                        <div class="flex justify-between text-xs text-slate-400 mb-1">
+                            <span>Progression de lecture</span>
+                            <span id="progress-text" class="font-semibold text-blue-400">1 / 6</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                            <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: 16.6%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des Pages / Modules -->
+                <nav class="p-3 space-y-1" id="nav-links">
+                    <button onclick="navigateTo(1)" data-page="1" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all bg-blue-600 text-white shadow-md">
+                        <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                        <div>
+                            <div class="font-semibold leading-snug">Système Automobile & Mesures</div>
+                            <div class="text-[11px] opacity-75">Indicateurs, Dupuy, Illitch, ENTD</div>
+                        </div>
+                    </button>
+
+                    <button onclick="navigateTo(2)" data-page="2" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                        <div>
+                            <div class="font-semibold leading-snug">Planification : PDU & PDM</div>
+                            <div class="text-[11px] opacity-75">Lois, Modèle radio-concentrique</div>
+                        </div>
+                    </button>
+
+                    <button onclick="navigateTo(3)" data-page="3" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                        <div>
+                            <div class="font-semibold leading-snug">Transports Collectifs & Contrat d'Axe</div>
+                            <div class="text-[11px] opacity-75">AOM, Financement VM, Grenoble</div>
+                        </div>
+                    </button>
+
+                    <button onclick="navigateTo(4)" data-page="4" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">4</span>
+                        <div>
+                            <div class="font-semibold leading-snug">Sécurité : Enjeux & Systémique</div>
+                            <div class="text-[11px] opacity-75">OMS, ONISR, ESPARR, H-V-E, Fleury</div>
+                        </div>
+                    </button>
+
+                    <button onclick="navigateTo(5)" data-page="5" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <span class="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">5</span>
+                        <div>
+                            <div class="font-semibold leading-snug">Aménagement, Vitesse & Vélo</div>
+                            <div class="text-[11px] opacity-75">Formes urbaines, Zones 30, CEREMA</div>
+                        </div>
+                    </button>
+
+                    <button onclick="navigateTo(6)" data-page="6" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">★</span>
+                        <div>
+                            <div class="font-semibold leading-snug">Quiz Examen & Glossaire</div>
+                            <div class="text-[11px] opacity-75">Auto-évaluation, Sigles & Auteurs</div>
+                        </div>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Pied de sidebar -->
+            <div class="p-4 border-t border-slate-800 space-y-2">
+                <button onclick="toggleAllAccordions()" class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    <span id="toggle-acc-label">Tout déplier sur la page</span>
+                </button>
+                <button onclick="window.print()" class="w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-xs font-medium text-blue-300 flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    Imprimer / Export PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto">
+
+            <!-- ===================================================================== -->
+            <!-- PAGE 1 : SYSTÈME AUTOMOBILE, DÉPENDANCE ET MESURE DE LA MOBILITÉ      -->
+            <!-- ===================================================================== -->
+            <section id="page-1" class="page-section space-y-8">
+                <!-- Bannière de chapitre -->
+                <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">Page 1 / 6</span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">Séances 2 & 4 (F. Hernandez)</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">La Mobilité Quotidienne, le « Système Automobile » et la Dépendance</h1>
+                        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+                            Comprendre comment on mesure la mobilité en France, pourquoi la voiture domine malgré les politiques publiques, et comment le concept de <strong>système automobile</strong> (Gabriel Dupuy) explique la <strong>dépendance automobile</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1.1 Indicateurs clés & Pièges à éviter -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center">1.1</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Indicateurs fondamentaux & Pièges méthodologiques</h2>
+                            <p class="text-xs text-slate-500">À maîtriser absolument pour éviter les contresens en examen</p>
+                        </div>
+                    </div>
+
+                    <!-- Cartes de définitions rapides -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
+                            <h3 class="font-bold text-blue-900 text-sm">Part modale (%)</h3>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Pourcentage de recours à un mode de transport donné sur l'ensemble des <strong>déplacements</strong> réalisés dans la journée. <em>Ex : 63% en voiture en 2019.</em></p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                            <h3 class="font-bold text-indigo-900 text-sm">Distances parcourues par mode (%)</h3>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Pourcentage de <strong>kilomètres</strong> parcourus avec un mode donné. La voiture pèse beaucoup plus lourd en km (<strong>83%</strong> en 2008) qu'en part modale (65%).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
+                            <h3 class="font-bold text-amber-900 text-sm">Circulation automobile (véh.km)</h3>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Nombre total de km parcourus par l'ensemble des automobilistes sur un an. <strong>2019 : 623 Mds véh.km</strong> (&gt;2000 A/R Terre-Soleil). <strong>2020 (COVID) : -16,9%</strong> (511,2 Mds).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <h3 class="font-bold text-emerald-900 text-sm">Parc automobile</h3>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Nombre de voitures immatriculées à un instant <em>t</em>. Explosion : 5M (1960) → 20M (1982) → 31M (2011) → <strong>37,8M de VP</strong> (+ 6M de VUL) en 2019.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-100">
+                            <h3 class="font-bold text-purple-900 text-sm">Taux de motorisation</h3>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Nombre moyen de voitures par ménage. Attention : la dépendance automobile ne dépend pas que de ce taux, mais du niveau général d'<em>automobilisation</em>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-100">
+                            <h3 class="font-bold text-rose-900 text-sm">Budget-Temps de Transport (BTT)</h3>
+                            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">Somme des temps passés à se déplacer sur une journée (min). <strong>Conjecture de Zahavi</strong> : stabilité historique autour de ~55 min/j, mais hausse récente à <strong>62 min/j</strong> en 2019.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tableau historique des ENTD -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 mt-4">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                    <th class="p-3 font-bold">Indicateur (France métropolitaine)</th>
+                                    <th class="p-3 font-bold text-center">ENTD 1981-82</th>
+                                    <th class="p-3 font-bold text-center">ENTD 1993-94</th>
+                                    <th class="p-3 font-bold text-center">ENTD 2007-08</th>
+                                    <th class="p-3 font-bold text-center bg-blue-50 text-blue-900">Part des km (2008)</th>
+                                    <th class="p-3 font-bold text-center bg-emerald-50 text-emerald-900">EMP 2018-19</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-medium">Nombre de déplacements / jour / pers.</td>
+                                    <td class="p-3 text-center">3,4</td>
+                                    <td class="p-3 text-center">3,2</td>
+                                    <td class="p-3 text-center">3,2</td>
+                                    <td class="p-3 text-center bg-blue-50/40 text-slate-400">—</td>
+                                    <td class="p-3 text-center bg-emerald-50/40 font-semibold">~3,0 (181M/j)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-medium">Distance parcourue / jour</td>
+                                    <td class="p-3 text-center">17,2 km</td>
+                                    <td class="p-3 text-center">23,4 km</td>
+                                    <td class="p-3 text-center font-semibold">25,1 km</td>
+                                    <td class="p-3 text-center bg-blue-50/40 text-slate-400">—</td>
+                                    <td class="p-3 text-center bg-emerald-50/40 text-slate-600">Stable en gdes agglos / ↑ ailleurs</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-medium">Budget-Temps de Transport (BTT)</td>
+                                    <td class="p-3 text-center">55 min</td>
+                                    <td class="p-3 text-center">55 min</td>
+                                    <td class="p-3 text-center">57 min</td>
+                                    <td class="p-3 text-center bg-blue-50/40 text-slate-400">—</td>
+                                    <td class="p-3 text-center bg-emerald-50/40 font-bold text-rose-600">62 min (↑)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-medium">Vitesse moyenne de déplacement</td>
+                                    <td class="p-3 text-center">19 km/h</td>
+                                    <td class="p-3 text-center">25 km/h</td>
+                                    <td class="p-3 text-center">27 km/h</td>
+                                    <td class="p-3 text-center bg-blue-50/40 text-slate-400">—</td>
+                                    <td class="p-3 text-center bg-emerald-50/40 text-slate-400">—</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 bg-blue-50/20">
+                                    <td class="p-3 font-bold text-blue-900">🚗 Voiture particulière (conducteur + passager)</td>
+                                    <td class="p-3 text-center">49 %</td>
+                                    <td class="p-3 text-center">63 %</td>
+                                    <td class="p-3 text-center font-bold">65 % (64,8%)</td>
+                                    <td class="p-3 text-center bg-blue-50 font-extrabold text-blue-800">83 %</td>
+                                    <td class="p-3 text-center bg-emerald-50/50 font-bold text-emerald-800">63 % (inflexion)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-medium">🚶 Marche à pied et deux-roues (vélo)</td>
+                                    <td class="p-3 text-center">43 %</td>
+                                    <td class="p-3 text-center">27 %</td>
+                                    <td class="p-3 text-center">26 % (M: 22,3% / V: 2,7%)</td>
+                                    <td class="p-3 text-center bg-blue-50/40 font-bold">4 %</td>
+                                    <td class="p-3 text-center bg-emerald-50/40">M: 23,5% / V: 2,7%</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-medium">🚌 Transports collectifs (TC)</td>
+                                    <td class="p-3 text-center">8 %</td>
+                                    <td class="p-3 text-center">9 %</td>
+                                    <td class="p-3 text-center">8 % (8,3%)</td>
+                                    <td class="p-3 text-center bg-blue-50/40 font-bold">13 %</td>
+                                    <td class="p-3 text-center bg-emerald-50/40 font-bold text-emerald-700">9,1 %</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Graphiques côte à côte -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-sm font-bold text-slate-800 mb-1">Part modale vs Distances parcourues (ENTD 2008)</h3>
+                            <p class="text-xs text-slate-500 mb-3">Pourquoi ne jamais confondre les deux indicateurs</p>
+                            <div class="h-60 relative"><canvas id="chartModalVsKm"></canvas></div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-sm font-bold text-slate-800 mb-1">Évolution du parc automobile (millions de VP)</h3>
+                            <p class="text-xs text-slate-500 mb-3">Hors utilitaires (+ 6M de VUL en 2019)</p>
+                            <div class="h-60 relative"><canvas id="chartParcAuto"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- Encadré Situation Concrète : Le Paradoxe de Lille -->
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                        <div class="flex items-start gap-3">
+                            <span class="text-xl">💡</span>
+                            <div>
+                                <h4 class="font-bold text-amber-900 text-sm">Situation concrète : Le paradoxe de la Communauté Urbaine de Lille (LMCU, 1998–2006)</h4>
+                                <p class="text-xs sm:text-sm text-amber-900/90 mt-1 leading-relaxed">
+                                    Entre 1998 et 2006, la part modale de la voiture particulière (VP) a <strong>baissé de 60 % à 56,4 %</strong> (passant de 2,40 à 2,12 déplacements/jour/pers sur un total passant de 4,00 à 3,76). <strong>Pourtant, la circulation automobile (en véh.km) a augmenté de +7 % sur la même période !</strong>
+                                    <br><em>Explication :</em> Même si les habitants prennent un peu moins souvent la voiture, les trajets restants sont plus longs (étalement urbain) et la population croît. Une baisse de part modale ne garantit donc pas une baisse du trafic routier !
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.2 Outil interactif : Mesurer la mobilité & Enquêtes -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">1.2</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Comment mesure-t-on la mobilité ? (Enquêtes & Outil Interactif)</h2>
+                            <p class="text-xs text-slate-500">Définition d'un déplacement, Multimodalité vs Intermodalité, ENTD / EMD / EMC²</p>
+                        </div>
+                    </div>
+
+                    <!-- Mini-outil interactif : Compteur de déplacements (issu de la diapo 44 Séance 4) -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-5 border border-emerald-200">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <h3 class="font-bold text-emerald-950 text-sm sm:text-base flex items-center gap-2">
+                                <span>🛠️</span> Petit outil interactif : Testez votre comptage des déplacements !
+                            </h3>
+                            <span class="text-xs bg-emerald-200/70 text-emerald-900 px-2.5 py-1 rounded-full font-semibold">Cas pratiques du cours</span>
+                        </div>
+                        <p class="text-xs text-emerald-900/80 mb-4">Un déplacement se définit par <strong>1 personne + 1 origine + 1 destination + 1 motif</strong>. Cliquez sur un scénario pour révéler la réponse officielle des enquêtes mobilité :</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="trip-scenarios">
+                            <button onclick="revealTrip(1)" class="text-left p-3.5 rounded-xl bg-white hover:bg-emerald-100/50 border border-emerald-200 transition shadow-sm">
+                                <div class="text-xs font-bold text-slate-800">Scénario A : Un aller-retour domicile-travail</div>
+                                <div id="trip-ans-1" class="hidden mt-2 pt-2 border-t border-emerald-100 text-xs text-emerald-800 font-medium">
+                                    ✅ <strong>2 déplacements</strong> (1 aller + 1 retour).
+                                </div>
+                            </button>
+                            <button onclick="revealTrip(2)" class="text-left p-3.5 rounded-xl bg-white hover:bg-emerald-100/50 border border-emerald-200 transition shadow-sm">
+                                <div class="text-xs font-bold text-slate-800">Scénario B : 2 personnes vont ensemble au cinéma en voiture et rentrent</div>
+                                <div id="trip-ans-2" class="hidden mt-2 pt-2 border-t border-emerald-100 text-xs text-emerald-800 font-medium">
+                                    ✅ <strong>4 déplacements</strong> (2 personnes × 2 trajets). On compte par <em>individu</em>, pas par véhicule !
+                                </div>
+                            </button>
+                            <button onclick="revealTrip(3)" class="text-left p-3.5 rounded-xl bg-white hover:bg-emerald-100/50 border border-emerald-200 transition shadow-sm">
+                                <div class="text-xs font-bold text-slate-800">Scénario C : 1 parent dépose son enfant à l'école, puis va au travail</div>
+                                <div id="trip-ans-3" class="hidden mt-2 pt-2 border-t border-emerald-100 text-xs text-emerald-800 font-medium">
+                                    ✅ <strong>2 déplacements</strong> pour le parent (chaînage de 2 motifs distincts : accompagnement puis travail) + 1 déplacement pour l'enfant.
+                                </div>
+                            </button>
+                            <button onclick="revealTrip(4)" class="text-left p-3.5 rounded-xl bg-white hover:bg-emerald-100/50 border border-emerald-200 transition shadow-sm">
+                                <div class="text-xs font-bold text-slate-800">Scénario D : 1 personne va au travail en voiture jusqu'à la gare, puis en train</div>
+                                <div id="trip-ans-4" class="hidden mt-2 pt-2 border-t border-emerald-100 text-xs text-emerald-800 font-medium">
+                                    ✅ <strong>1 seul déplacement INTERMODAL</strong> (un seul motif « travail », mais combinant 2 modes successifs). <br><em>Attention :</em> <strong>Multimodal</strong> = utiliser différents modes au cours de la journée/semaine (ex: vélo le matin, voiture le soir). <strong>Intermodal</strong> = combiner ≥2 modes au sein d'un <em>même</em> déplacement.
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accordéon : Les Enquêtes Nationales et Locales -->
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-3.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition">
+                            <span class="font-bold text-sm text-slate-800">🔎 Approfondir : Panorama des enquêtes mobilité (ENTD, EMP, EMD, EMC²)</span>
+                            <svg class="accordion-chevron w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="accordion-content bg-white px-5">
+                            <div class="py-4 space-y-3 text-xs sm:text-sm text-slate-700">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                                        <h4 class="font-bold text-blue-900">Échelle Nationale : ENTD & EMP</h4>
+                                        <ul class="list-disc pl-4 mt-2 space-y-1">
+                                            <li><strong>ENTD</strong> (Enquête Nationale Transports et Déplacements) : environ tous les 10-12 ans (1959 CREDOC, 1966-67, 1973-74, 1982-83, 1993-94, 2007-08 INSEE-INRETS).</li>
+                                            <li><strong>EMP 2018-2019</strong> (Enquête Mobilité des Personnes) : remplace l'ENTD. Conduite en face-à-face par l'INSEE en 6 vagues auprès de 20 000 ménages (13 825 répondants = 75,6%), recensant 45 169 déplacements quotidiens (&lt;80 km) et 10 252 voyages longue distance.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                                        <h4 class="font-bold text-emerald-900">Échelle Locale : EMD → EMC²</h4>
+                                        <ul class="list-disc pl-4 mt-2 space-y-1">
+                                            <li><strong>EMD</strong> (Enquête Ménages-Déplacements) : standard CERTU depuis 1976 (&gt;80 agglomérations), garantissant la comparabilité dans le temps et l'espace.</li>
+                                            <li>Déclinaisons plus légères avant 2018 : <strong>EDVM</strong> (Villes Moyennes) et <strong>EDGT</strong> (Grands Territoires) ; <strong>EGT</strong> en Île-de-France.</li>
+                                            <li><strong>EMC²</strong> (Enquête Mobilité Certifiée Cerema, depuis 2018) : harmonise tout en une méthode unique avec un <em>cœur commun</em> + des <em>options locales</em>. Couvre 1/3 du territoire, 41% des communes et <strong>74% de la population française</strong>.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3 Gabriel Dupuy : Système Automobile & Dépendance Automobile -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 font-bold flex items-center justify-center">1.3</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Du « Système Automobile » à la « Dépendance Automobile »</h2>
+                            <p class="text-xs text-slate-500">Les concepts théoriques incontournables de Gabriel Dupuy & Ivan Illitch</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Système Automobile -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">Concept 1</span>
+                                <h3 class="font-bold text-slate-900">Le « Système Automobile » (Gabriel Dupuy)</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <em>« L'automobile en soi n'est qu'un objet technique sans grand intérêt. Ce sont ses <strong>auxiliaires</strong> qui en font toute la pertinence et la rendent difficilement remplaçable. »</em> (Dupuy, <em>Les territoires de l'automobile</em>).
+                            </p>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                                <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">Les 5 piliers / auxiliaires du système :</div>
+                                <ul class="text-xs text-slate-700 space-y-1.5">
+                                    <li>🏭 <strong>Production de masse</strong> rendant la voiture accessible au ménage moyen.</li>
+                                    <li>🔧 <strong>Centres de services & standardisation</strong> (garages, stations-service, carburant abordable, assurances) maintenant une haute performance.</li>
+                                    <li>🚦 <strong>Codes uniformes & apprentissage</strong> (Code de la route, auto-écoles, signalétique comprise par tous, contrôles).</li>
+                                    <li>🛣️ <strong>Réseau d'infrastructures</strong> (routes revêtues, autoroutes rapides).</li>
+                                    <li>🍔 <strong>Équipements dédiés</strong> autour du réseau (centres commerciaux, motels, drive-in, restauration rapide).</li>
+                                </ul>
+                            </div>
+                            <p class="text-xs text-slate-600 bg-blue-50 p-3 rounded-lg border border-blue-100">
+                                <strong>Logique de croissance (effet de club) :</strong> Plus il y a d'automobilistes, plus le système apporte de bénéfices à ceux qui l'intègrent (meilleures routes, services partout) et <strong>plus il y a d'inconvénients à ne pas l'intégrer</strong>. Ce système exige de l'<em>homogénéité</em> et tend à l'<em>harmonisation</em> des normes.
+                            </p>
+                        </div>
+
+                        <!-- Dépendance Automobile -->
+                        <div class="p-5 rounded-2xl bg-rose-50/50 border border-rose-200 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-rose-600 text-white text-xs font-bold">Concept 2</span>
+                                <h3 class="font-bold text-rose-950">La « Dépendance Automobile » (Dupuy & Illitch)</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                L'amélioration des conditions d'usage de la voiture <strong>détériore simultanément</strong> les conditions d'usage des autres modes (marche, vélo, TC). L'automobile exerce un <strong>« monopole radical »</strong> (<strong>Ivan Illitch</strong>) : elle s'impose comme unique solution viable en remodelant le territoire.
+                            </p>
+                            <div class="bg-white p-4 rounded-xl border border-rose-200 space-y-2">
+                                <div class="text-xs font-bold text-rose-800 uppercase tracking-wider">Comment se mesure-t-elle ?</div>
+                                <div class="p-3 bg-rose-100/70 rounded-lg text-center font-bold text-rose-950 text-xs sm:text-sm">
+                                    Dépendance = Accessibilité (Automobiliste) − Accessibilité (Non-automobiliste)
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Plus ce <strong>différentiel d'accessibilité</strong> se creuse en faveur de l'automobiliste, moins les individus ont réellement le choix du mode de transport.
+                                </p>
+                            </div>
+                            <div class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                                <strong>Situation concrète :</strong> Un habitant d'une zone pavillonnaire périurbaine sans trottoir ni bus fréquent, travaillant dans une ZAC en bord de rocade. Même s'il souhaite être écologique, le différentiel d'accessibilité (15 min en voiture vs 1h15 en bus/marche) le rend captif de la voiture.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Bas de Page -->
+                <div class="flex justify-end pt-4 no-print">
+                    <button onclick="navigateTo(2)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md flex items-center gap-2 transition">
+                        Page 2 : Planifier la mobilité (PDU → PDM)
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ===================================================================== -->
+            <!-- PAGE 2 : PLANIFIER LA MOBILITÉ — DES PDU AUX PDM                      -->
+            <!-- ===================================================================== -->
+            <section id="page-2" class="page-section hidden space-y-8">
+                <!-- Bannière -->
+                <div class="bg-gradient-to-br from-indigo-950 via-blue-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">Page 2 / 6</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">Séance 1 (F. Hernandez)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Planifier la Mobilité : Des PDU aux Plans de Mobilité (PDM)</h1>
+                    <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        De la loi LOTI (1982) à la loi LOM (2019), découvrez comment la planification des déplacements s'est renforcée juridiquement, comment elle s'élabore localement, et le <strong>modèle radio-concentrique</strong> qui guide l'action des collectivités.
+                    </p>
+                </div>
+
+                <!-- 2.1 Frise chronologique législative -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">2.1</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Évolution législative : élargissement des enjeux & montée en contrainte</h2>
+                            <p class="text-xs text-slate-500">Un passage progressif d'une politique « d'équipement » à une politique de « mobilité »</p>
+                        </div>
+                    </div>
+
+                    <!-- Tableau chronologique des lois -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                    <th class="p-3 font-bold w-28">Date & Loi</th>
+                                    <th class="p-3 font-bold">Objectifs explicites & implicites</th>
+                                    <th class="p-3 font-bold">Élargissement des thèmes</th>
+                                    <th class="p-3 font-bold">Portée juridique</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold text-blue-800">1982<br>Loi LOTI</td>
+                                    <td class="p-3">Droit au transport pour tous. <em>Implicite :</em> freiner la régression des résultats d'exploitation des TC. Approche intégrée tous modes.</td>
+                                    <td class="p-3">Promotion des TC, gestion rationnelle de l'espace urbain, séparation des compétences (Communes / Départements / Régions).</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-semibold">Facultatif</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold text-emerald-800">1996<br>Loi LAURE</td>
+                                    <td class="p-3">Équilibre durable entre besoins de mobilité et protection environnement/santé. Lutte contre la pollution de l'air, limiter la place de la voiture.</td>
+                                    <td class="p-3">Qualité de l'air, logistique/livraison de marchandises, obligation d'itinéraires cyclables lors de travaux de voirie (Art. 20).</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-semibold">Obligatoire (&gt;100k hab)</span><br><span class="text-[11px] text-slate-500">Fixe des « orientations »</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold text-indigo-800">2000<br>Loi SRU</td>
+                                    <td class="p-3">Intégration des politiques urbaines et de transport (triptyque SCOT / PLU / PDU). Densifier autour des secteurs desservis en TC.</td>
+                                    <td class="p-3">Sécurité des déplacements, maîtrise du stationnement, tarification et billettique intermodales.</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-semibold">Prescriptif</span><br><span class="text-[11px] text-slate-500">Fixe des « prescriptions »</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold text-slate-700">2004–2014<br>Handicap, Grenelle II, ALUR</td>
+                                    <td class="p-3">2004 : Évaluation environnementale.<br>2005 (Handicap) : Chaîne de déplacement & annexe accessibilité.<br>2010 (Grenelle II) : Climat, électromobilité, autopartage, PLUi-PDU.<br>2014 (ALUR) : PLUi tenant lieu de PDU (facultatif) + POA.</td>
+                                    <td class="p-3">Accessibilité PMR, enjeux climatiques (CO2 = 30% pour les transports en 2017 hors aérien/maritime internat. +5%).</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-semibold">Intégration PLUi</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold text-purple-800">2014–2015<br>MAPTAM, NOTRe, TECV</td>
+                                    <td class="p-3">Effacer la frontière urbain/non-urbain. Création du PAMA (2015) et Plan Vélo (2018-19) après la crise des finances publiques (2008-09, fin des très gros investissements).</td>
+                                    <td class="p-3"><strong>AOTU → AOM</strong> ; <strong>PTU → Ressort Territorial (RT)</strong> ; PDE obligatoire (&gt;100 pers) ; évaluation polluants locaux ; Région chef de file intermodalité (SRADDET).</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-semibold">Compétences élargies</span></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 bg-emerald-50/30">
+                                    <td class="p-3 font-bold text-emerald-900">2019<br>Loi LOM</td>
+                                    <td class="p-3"><strong>PDU devient Plan de Mobilité (PDM)</strong> au 1er janvier 2021. Faciliter la mobilité du quotidien et décarboner fortement les transports.</td>
+                                    <td class="p-3">Extension des compétences AOM à toutes les mobilités (actives, partagées, solidaires). Élargissement de l'obligation cyclable (Art. 61).</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-xs font-bold">Opposable & Global</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Accordéon : Liens juridiques & Processus d'élaboration -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left">
+                                <span class="font-bold text-xs sm:text-sm text-slate-800">⚖️ Hiérarchie des normes : Compatibilité vs Prise en compte</span>
+                                <svg class="accordion-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <div class="accordion-content bg-white px-4">
+                                <div class="py-4 text-xs text-slate-700 space-y-3">
+                                    <div class="flex gap-2 items-center">
+                                        <span class="w-3 h-3 rounded-full bg-red-500 shrink-0"></span>
+                                        <p><strong>Compatibilité</strong> (<em>obligation de non-contrariété</em>) : le document inférieur ne doit pas contredire les orientations du document supérieur.</p>
+                                    </div>
+                                    <div class="flex gap-2 items-center">
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                                        <p><strong>Prise en compte</strong> (<em>obligation de ne pas ignorer</em>) : lien plus souple, on peut y déroger en justifiant.</p>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 font-mono text-[11px] leading-relaxed">
+                                        <strong>SRADDET / SRCAE / PPA / DTA / SCoT</strong><br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▲ <span class="text-red-600 font-sans font-bold">Compatible avec</span><br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;<strong>[ PDU / PDM ]</strong><br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▲ <span class="text-red-600 font-sans font-bold">Compatible avec</span><br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>[ PLU ]</strong> (qui aussi <span class="text-emerald-600 font-sans font-bold">prend en compte</span> le PCET/PCAET et est <span class="text-red-600 font-sans font-bold">compatible</span> avec le SCoT)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left">
+                                <span class="font-bold text-xs sm:text-sm text-slate-800">🔄 Procédure (État) vs Processus d'élaboration (Local)</span>
+                                <svg class="accordion-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <div class="accordion-content bg-white px-4">
+                                <div class="py-4 text-xs text-slate-700 space-y-2.5">
+                                    <p><strong>Cadre légal (Procédure) :</strong> environ <strong>3 ans</strong> (2 ans d'études/concertation + 1 an d'Enquête Publique et consultations des Personnes Publiques Associées).</p>
+                                    <p><strong>Processus itératif entre 3 sphères :</strong> Politique (élus) ↔ Technique (services, bureaux d'études) ↔ Société civile (associations, conseils de développement, réunions publiques).</p>
+                                    <p><strong>Exemples concrets :</strong>
+                                        <br>• <em>Montpellier (2008-2011) :</em> Engagement → Diagnostic + ateliers → Document d'étape → Projet + expositions → Arrêt → Consultations + EP → Approbation.
+                                        <br>• <em>Grand Annecy (PDM 2030, adopté en 2022) :</em> 9 groupes de travail, 9 réunions (2016-2018), 170 participants pour relier mobilité, PCAET, PLQA, TEPOS, PLUi et SCoT.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.2 Outil Interactif : Le Modèle Radio-Concentrique -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center">2.2</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Le Modèle Radio-Concentrique (Modèle cognitif & d'action)</h2>
+                            <p class="text-xs text-slate-500">Comment concilier attractivité/accessibilité automobile ET qualité urbaine apaisée ?</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        Face à la concurrence entre villes, les PDU/PDM poursuivent deux objectifs apparemment contradictoires : <strong>(1) Rendre la ville accessible par tous les modes</strong> (y compris la voiture) et <strong>(2) Préserver la qualité urbaine</strong> (espaces sans nuisances). La solution trouvée est un <strong>partage spatial</strong> organisé en <strong>rayons pénétrants</strong> et <strong>3 anneaux concentriques</strong> (inspiré notamment du <em>modèle spatial de dissuasion progressive</em> de Bruno Faivre d'Arcier, 1992, qui filtre le trafic selon sa légitimité à entrer au centre).
+                    </p>
+
+                    <!-- Explorateur interactif du modèle radio-concentrique -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <!-- Schéma SVG cliquable -->
+                        <div class="lg:col-span-6 flex flex-col items-center">
+                            <p class="text-xs font-semibold text-blue-700 mb-2">👇 Cliquez sur un anneau ou un rayon pour l'explorer</p>
+                            <svg viewBox="0 0 340 340" class="w-full max-w-xs sm:max-w-sm drop-shadow-sm select-none">
+                                <!-- Anneau 3 : Contournement (Rocade) -->
+                                <circle onclick="selectRing(3)" cx="170" cy="170" r="145" fill="#e2e8f0" stroke="#334155" stroke-width="8" class="cursor-pointer hover:fill-blue-100 transition ring-el" id="svg-ring-3"/>
+                                <text x="170" y="42" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b" class="pointer-events-none">3. ANNEAU DE CONTOURNEMENT (Rocade)</text>
+
+                                <!-- Anneau 2 : Desserte -->
+                                <circle onclick="selectRing(2)" cx="170" cy="170" r="95" fill="#f1f5f9" stroke="#2563eb" stroke-width="5" class="cursor-pointer hover:fill-blue-100 transition ring-el" id="svg-ring-2"/>
+                                <text x="170" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d4ed8" class="pointer-events-none">2. ANNEAU DE DESSERTE</text>
+
+                                <!-- Rayons pénétrants (TCSP + Pénétrantes) -->
+                                <line onclick="selectRing(4)" x1="170" y1="15" x2="170" y2="120" stroke="#dc2626" stroke-width="4" stroke-dasharray="6,3" class="cursor-pointer hover:stroke-red-400"/>
+                                <line onclick="selectRing(4)" x1="30" y1="250" x2="125" y2="195" stroke="#059669" stroke-width="4" class="cursor-pointer hover:stroke-emerald-400"/>
+                                <line onclick="selectRing(4)" x1="310" y1="250" x2="215" y2="195" stroke="#059669" stroke-width="4" class="cursor-pointer hover:stroke-emerald-400"/>
+
+                                <!-- P+R sur l'anneau 2 -->
+                                <g onclick="selectRing(4)" class="cursor-pointer">
+                                    <rect x="75" y="205" width="26" height="16" rx="3" fill="#059669"/>
+                                    <text x="88" y="216" text-anchor="middle" font-size="8" font-weight="bold" fill="white">P+R</text>
+                                    <rect x="238" y="205" width="26" height="16" rx="3" fill="#059669"/>
+                                    <text x="251" y="216" text-anchor="middle" font-size="8" font-weight="bold" fill="white">P+R</text>
+                                </g>
+
+                                <!-- Anneau 1 : Protection / Hypercentre -->
+                                <circle onclick="selectRing(1)" cx="170" cy="170" r="46" fill="#d1fae5" stroke="#059669" stroke-width="4" class="cursor-pointer hover:fill-emerald-200 transition ring-el" id="svg-ring-1"/>
+                                <text x="170" y="166" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46" class="pointer-events-none">1. HYPERCENTRE</text>
+                                <text x="170" y="179" text-anchor="middle" font-size="8.5" fill="#047857" class="pointer-events-none">Zone apaisée</text>
+                            </svg>
+                            <div class="flex flex-wrap justify-center gap-2 mt-2">
+                                <button onclick="selectRing(1)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">1. Protection</button>
+                                <button onclick="selectRing(2)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-100 text-blue-800 hover:bg-blue-200">2. Desserte</button>
+                                <button onclick="selectRing(3)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">3. Contournement</button>
+                                <button onclick="selectRing(4)" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800 hover:bg-rose-200">Rayons & P+R</button>
+                            </div>
+                        </div>
+
+                        <!-- Panneau d'explication dynamique -->
+                        <div class="lg:col-span-6 bg-white p-5 rounded-xl border border-slate-200 shadow-sm min-h-[250px] flex flex-col justify-between">
+                            <div id="ring-info">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Anneau 1 — Hypercentre</span>
+                                <h3 class="text-lg font-bold text-slate-900 mt-2">Anneau dit « de protection »</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                    Il ceinture l'hypercentre pour le protéger de la pénétration automobile de transit tout en maintenant l'accès des commerces et riverains.
+                                </p>
+                                <ul class="mt-3 space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                                    <li><strong>Plan de circulation « coercitif »</strong> (dissuader la traversée, cf. Rennes).</li>
+                                    <li><strong>Stationnement maîtrisé :</strong> parkings souterrains à forte rotation pour les consommateurs (achats/loisirs), stationnement payant généralisé sur voirie, réorganisation du stationnement résident.</li>
+                                    <li><strong>Apaisement :</strong> aires piétonnes, zones 30, zones de rencontre.</li>
+                                    <li><strong>TCSP de surface</strong> (tramway) convergeant vers le cœur de ville.</li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 italic">
+                                <strong>Question critique du cours (F. Hernandez) :</strong> Ces anneaux visent-ils réellement à réduire la circulation automobile globale, ou seulement à redistribuer les flux ailleurs sur le territoire ?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau des 3 leviers techniques d'un PDU -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                    <th class="p-3 font-bold w-40">Champ d'action</th>
+                                    <th class="p-3 font-bold">Principes techniques</th>
+                                    <th class="p-3 font-bold">Outils & Situations concrètes</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="p-3 font-bold text-blue-900">1. Des transports<br><span class="text-[11px] font-normal text-slate-500">(Tous modes)</span></td>
+                                    <td class="p-3">Partage de la voirie, qualité des TC (temps d'attente, confort), favoriser l'intermodalité.</td>
+                                    <td class="p-3">Parcs relais (VP↔TC), Pôles d'échanges (TCU↔TER/Cars, cf. <strong>Cyprien Richer, 2007</strong> : nœud technique + lieu urbain stratégique), billettique intégrée.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-900">2. De la circulation<br><span class="text-[11px] font-normal text-slate-500">(Système urbain)</span></td>
+                                    <td class="p-3">Réorganiser la circulation en cohérence avec les autres modes ; agir sur le développement urbain pour limiter les occasions de prendre la voiture.</td>
+                                    <td class="p-3">Plans de circulation, bouclage des rocades (<strong>Angoulême</strong> : ceinture basse, Bd Bleu, grande ceinture ; <strong>Reims</strong> : report du transit hors centre ; <strong>Niort</strong> : rocade 3 voies + TCSP desservant les quartiers ORU).</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-rose-900">3. Du stationnement<br><span class="text-[11px] font-normal text-slate-500">(Levier dissuasif)</span></td>
+                                    <td class="p-3">Réduire le nombre de places en centre-ville et différencier les tarifs pour décourager les pendulaires en voiture.</td>
+                                    <td class="p-3">Politique différenciée <strong>résidents</strong> (tarif préférentiel) vs <strong>non-résidents</strong> (rotation rapide, tarification progressive, parkings en ouvrage).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Accordéon : Bilan critique des 1ères générations de PDU & Tramway Cheval de Troie -->
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-3.5 bg-amber-50/70 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+                            <span class="font-bold text-sm text-amber-950">⭐ Point clé Examen : Le bilan critique des 1ères générations de PDU (1980–2000) et les enjeux actuels des PDM</span>
+                            <svg class="accordion-chevron w-5 h-5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="accordion-content bg-white px-5">
+                            <div class="py-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                    <h4 class="font-bold text-slate-900">Limites des 1ères générations (PDU 1980–2000)</h4>
+                                    <ul class="list-disc pl-4 space-y-1.5">
+                                        <li><strong>Ambivalence vis-à-vis de la voiture :</strong> on limite sa place dans l'hypercentre mais on construit des rocades en périphérie (pas de baisse globale du trafic).</li>
+                                        <li><strong>Le tramway, « Cheval de Troie » du PDU (F. Hernandez, 2004) :</strong> réintroduit à Grenoble (1987), Strasbourg (1994), Marseille & Nice (2007), ses vertus de <em>requalification urbaine</em> de façade à façade ont souvent primé sur son efficience intrinsèque de transport.</li>
+                                        <li><strong>Organisation radiale</strong> des TC créant des ruptures de charge et délaissant les trajets périphérie-périphérie.</li>
+                                        <li><strong>Articulation urbanisme/transport</strong> faiblement activée au départ.</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+                                    <h4 class="font-bold text-emerald-950">Enjeux des PDM actuels (Post-LOM)</h4>
+                                    <ul class="list-disc pl-4 space-y-1.5">
+                                        <li><strong>Articulation urbanisme/transport</strong> enfin prise à bras-le-corps (contrats d'axe, densification).</li>
+                                        <li><strong>Changement d'échelle :</strong> territoires intercommunaux vastes et <em>multipolaires</em> nécessitant d'interconnecter cars, TER, TCU et route.</li>
+                                        <li><strong>Logique de complémentarité (intermodalité)</strong> qui supplante la logique de concurrence entre modes.</li>
+                                        <li><strong>Voiture partagée</strong> (covoiturage, autopartage) mobilisée pour pallier le manque de TC dans le peu dense.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Bas de Page -->
+                <div class="flex justify-between pt-4 no-print">
+                    <button onclick="navigateTo(1)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Page 1
+                    </button>
+                    <button onclick="navigateTo(3)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md flex items-center gap-2 transition">
+                        Page 3 : Transports Collectifs & Contrat d'Axe
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ===================================================================== -->
+            <!-- PAGE 3 : TRANSPORTS COLLECTIFS, FINANCEMENT & CONTRAT D'AXE           -->
+            <!-- ===================================================================== -->
+            <section id="page-3" class="page-section hidden space-y-8">
+                <!-- Bannière -->
+                <div class="bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">Page 3 / 6</span>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">Séance 4 (F. Hernandez)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Organisation, Financement et Polarisation autour des Transports Collectifs</h1>
+                    <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        De la fragmentation institutionnelle (LOTI) à l'unification (AOM, Région), comprendre le déficit structurel des TC, le rôle vital du <strong>Versement Mobilité</strong>, l'exception des TCSP et l'outil du <strong>Contrat d'Axe</strong> (Grenoble).
+                    </p>
+                </div>
+
+                <!-- 3.1 Gouvernance & Exploitation -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 font-bold flex items-center justify-center">3.1</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Évolution des acteurs, périmètres et modes d'exploitation</h2>
+                            <p class="text-xs text-slate-500">Pourquoi le millefeuille des réseaux (ex: Aix-Marseille) a été réformé</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-slate-500 uppercase">1. LOTI (1982)</span>
+                            <h3 class="font-bold text-slate-900 text-sm mt-1">Séparation stricte des réseaux</h3>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1 list-disc pl-4">
+                                <li><strong>Communes/EPCI (AOTU) :</strong> Transports urbains (TCU) dans le PTU (bus, tram, métro, scolaire interne).</li>
+                                <li><strong>Départements (AOT) :</strong> Cars interurbains (ex: Cartreize) & scolaire hors PTU.</li>
+                                <li><strong>Régions (AOT) :</strong> Trains TER & cars express régionaux (ex: LER PACA).</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+                            <span class="text-xs font-bold text-blue-600 uppercase">2. Loi Chevènement (1999)</span>
+                            <h3 class="font-bold text-blue-950 text-sm mt-1">Extension vers le périurbain</h3>
+                            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+                                Compétence transport obligatoire pour les Communautés d'Agglomération (CA) et Communautés Urbaines (CU). Entre 1999 et 2003, <strong>60% des AOTU</strong> changent de statut (43% deviennent des CA en 2009 vs 18% communes seules) et <strong>45% agrandissent leur PTU</strong>, intégrant du périurbain peu dense difficile et coûteux à desservir.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                            <span class="text-xs font-bold text-emerald-700 uppercase">3. MAPTAM (2014) & NOTRe (2015)</span>
+                            <h3 class="font-bold text-emerald-950 text-sm mt-1">AOM & Fin de la frontière TCU/TCNU</h3>
+                            <ul class="text-xs text-slate-700 mt-2 space-y-1 list-disc pl-4">
+                                <li><strong>AOTU → AOM</strong> et <strong>PTU → RT-AOM</strong> (Ressort Territorial).</li>
+                                <li><strong>Art. 15 NOTRe (2017) :</strong> transfert des cars départementaux et scolaires à la <strong>Région</strong>, chef de file de l'intermodalité (SRADDET).</li>
+                                <li>Missions AOM : tarifs, PDM, investissements, offre (lignes/fréquences) et choix d'exploitation.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mode d'exploitation -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                        <div class="text-xs sm:text-sm text-slate-700">
+                            <strong>Deux modes d'exploitation des réseaux par l'AOM :</strong>
+                            <span class="inline-block ml-1 px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-semibold">Régie directe (~10% hors IdF)</span> ou
+                            <span class="inline-block ml-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">Délégation de Service Public - DSP (~90%)</span> dominée par 2 opérateurs privés majeurs (<strong>Keolis</strong> & <strong>Transdev</strong>).
+                            <br><span class="text-xs text-slate-500">Contrats types (P. Gagnepain, 1998) : gérance, gestion à prix forfaitaire, ou gestion à compensation forfaitaire (répartissant risques industriels/coûts et risques commerciaux/recettes).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3.2 Offre, Fréquentation & Exception TCSP -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center">3.2</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Offre kilométrique, Fréquentation et l'Exception des TCSP</h2>
+                            <p class="text-xs text-slate-500">Part modale nationale stable autour de 8% (13% des km en 2008), légère hausse à 9,1% en 2019</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <strong>Déterminants de la part modale TC :</strong> type de territoire (pôle urbain vs rural), taille d'agglomération, volonté politique/financière, type de liaison (très bon en interne/radial vers le centre, très faible en périphérie-périphérie).
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                                <strong>Le paradoxe Offre / Fréquentation (1995–2007) :</strong>
+                                <br>Globalement, la fréquentation progresse <em>moins vite</em> que l'offre (dans les réseaux &gt;300k hab : <strong>Offre +17%</strong> pour seulement <strong>+9% de fréquentation</strong> ; le taux de remplissage a même baissé dans les réseaux &lt;300k hab avant une inflexion post-2006).
+                            </div>
+                            <div class="p-4 rounded-xl bg-emerald-50 border-l-4 border-emerald-600">
+                                <strong class="text-emerald-900">🚀 L'exception majeure : les TCSP (Métro, Tram, BHNS)</strong>
+                                <p class="mt-1 text-xs leading-relaxed">
+                                    Entre 1995 et 2007, le nombre de réseaux avec TCSP passe de 9 à 21 (180 km → 556 km). Les TCSP ne représentent que <strong>19 % de l'offre kilométrique</strong> mais captent <strong>55 % des voyages</strong> ! Ce sont les <strong>seules lignes « rentables »</strong> (vitesse commerciale élevée, régularité en site propre, image valorisante, desserte d'axes denses).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-sm font-bold text-slate-800 mb-1">Poids des TCSP : Offre vs Usage (Réseaux à TCSP, 2007)</h3>
+                            <p class="text-xs text-slate-500 mb-3">Source : Enquête annuelle TCU Certu-DGITM-GART-UTP</p>
+                            <div class="h-56 relative"><canvas id="chartTCSP"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3.3 Financement & Simulateur de Versement Mobilité -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center">3.3</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Le Financement des TC : un service public structurellement déficitaire</h2>
+                            <p class="text-xs text-slate-500">Coûts en hausse (Province : 5,9 Mds€ en 2006 → 9 Mds€ en 2012 ; IdF : 8 Mds€ en 2010 → 10,6 Mds€ en 2022)</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="text-sm font-bold text-slate-800 mb-1">Structure du financement : Province (2012) vs Île-de-France (2010)</h3>
+                            <p class="text-xs text-slate-500 mb-3">Les usagers ne paient que 15 à 17 % en province (~30% en IdF)</p>
+                            <div class="h-60 relative"><canvas id="chartFinancement"></canvas></div>
+                        </div>
+
+                        <!-- Outil Interactif : Calculateur Versement Mobilité -->
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-2xl border border-amber-200 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-amber-950 text-sm sm:text-base flex items-center gap-2">
+                                    <span>🧮</span> Simulateur : Le Versement Mobilité (ex-Versement Transport)
+                                </h3>
+                                <p class="text-xs text-amber-900/80 mt-1">
+                                    Imposition (et non taxe) payée par les employeurs (&gt;9 salariés), assise sur la masse salariale, perçue par l'URSSAF et affectée aux TC.
+                                </p>
+
+                                <div class="mt-4 space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Territoire / Taille d'agglomération :</label>
+                                        <select id="vm-zone" onchange="calcVM()" class="w-full p-2.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                            <option value="0.55">Province — Agglomération &lt; 100 000 hab (plafond 0,55%)</option>
+                                            <option value="1.00">Province — Agglomération &gt; 100 000 hab (plafond 1,00%)</option>
+                                            <option value="1.75" selected>Province — Agglomération avec TCSP (plafond 1,75%)</option>
+                                            <option value="2.60">Île-de-France — Paris & Hauts-de-Seine 75/92 (plafond 2,60%)</option>
+                                            <option value="1.70">Île-de-France — Petite couronne 93/94 (plafond 1,70%)</option>
+                                            <option value="1.40">Île-de-France — Grande couronne 77/78/91/95 (plafond 1,40%)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Masse salariale annuelle d'une entreprise (&gt;9 sal.) : <span id="vm-masse-val" class="text-amber-800">1 000 000 €</span></label>
+                                        <input type="range" id="vm-masse" min="200000" max="5000000" step="100000" value="1000000" oninput="calcVM()" class="w-full accent-amber-600 cursor-pointer">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-3.5 bg-white rounded-xl border border-amber-200 flex items-center justify-between">
+                                <div>
+                                    <div class="text-[11px] text-slate-500 uppercase font-bold">Plafond légal appliqué</div>
+                                    <div id="vm-rate-display" class="text-lg font-extrabold text-amber-700">1,75 %</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[11px] text-slate-500 uppercase font-bold">Contribution annuelle max</div>
+                                    <div id="vm-result-display" class="text-xl font-extrabold text-slate-900">17 500 € / an</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3.4 Polariser le développement urbain : Le Contrat d'Axe (Grenoble) -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">3.4</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Polariser l'urbanisme autour des TC : le « Contrat d'Axe »</h2>
+                            <p class="text-xs text-slate-500">Un outil issu de l'ingénierie locale (et non de l'État) pour synchroniser urbanisme et transport</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-emerald-950 text-base">🚊 Étude de cas phare : Le Contrat d'Axe de la Ligne E du Tramway (Grenoble, 2011)</h3>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">10 km • 4 communes • 6 110 logements</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Issu de la <em>Charte Urbanisme et Transport</em> (2007) portée par le SMTC, ce contrat signé entre tous les partenaires (SMTC, 4 communes, Grenoble-Alpes Métropole, Département, Région, État, EPFL-RG) conditionne l'investissement dans le tramway à une <strong>intensification urbaine</strong> dans un <strong>« fuseau d'intensification urbaine »</strong> (Plan-guide préalable) afin de rapprocher habitants/emplois (40 000 hab, 20 000 emplois) et rentabiliser la ligne.
+                        </p>
+
+                        <!-- Engagements réciproques -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <div class="font-bold text-emerald-800 mb-1">1. Communes</div>
+                                <p class="text-slate-600">Réaliser des logements, anticiper le foncier, conforter les commerces aux stations, améliorer les modes doux, cofinancer les espaces publics.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <div class="font-bold text-blue-800 mb-1">2. SMTC (AOT)</div>
+                                <p class="text-slate-600">Réaliser la ligne E selon le calendrier fixé, financer les P+R, stations vélos et soutenir financièrement les communes vertueuses.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <div class="font-bold text-indigo-800 mb-1">3. Métropole</div>
+                                <p class="text-slate-600">Soutenir financièrement les opérations d'habitat des communes inscrites dans le PLH, schéma cycles et ZAE.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                                <div class="font-bold text-purple-800 mb-1">4. EPFL-RG (Foncier)</div>
+                                <p class="text-slate-600">Accompagner l'anticipation foncière dans le fuseau + groupe de travail analysant les permis de construire dans un <em>périmètre de vigilance</em>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Accordéon objectifs de logements -->
+                        <div class="accordion-item border border-emerald-200 rounded-xl overflow-hidden bg-white">
+                            <button onclick="toggleAccordion(this)" class="w-full px-4 py-2.5 bg-emerald-100/50 hover:bg-emerald-100 flex items-center justify-between text-left">
+                                <span class="font-bold text-xs text-emerald-950">📊 Voir la programmation chiffrée des 6 110 logements par commune</span>
+                                <svg class="accordion-chevron w-4 h-4 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <div class="accordion-content px-4">
+                                <div class="py-3 overflow-x-auto">
+                                    <table class="w-full text-xs text-left border-collapse">
+                                        <thead>
+                                            <tr class="border-b border-slate-200 text-slate-600">
+                                                <th class="py-2">Commune</th>
+                                                <th class="py-2 text-right">Court terme (2010 → +6 mois)</th>
+                                                <th class="py-2 text-right">Long terme (→ 2020)</th>
+                                                <th class="py-2 text-right font-bold">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            <tr><td class="py-1.5">Fontanil-Cornillon</td><td class="text-right">210</td><td class="text-right">520</td><td class="text-right font-bold">730</td></tr>
+                                            <tr><td class="py-1.5">Saint-Égrève</td><td class="text-right">570</td><td class="text-right">760</td><td class="text-right font-bold">1 330</td></tr>
+                                            <tr><td class="py-1.5">Saint-Martin-le-Vinoux</td><td class="text-right">300</td><td class="text-right">450</td><td class="text-right font-bold">750</td></tr>
+                                            <tr><td class="py-1.5">Grenoble</td><td class="text-right">900</td><td class="text-right">2 400</td><td class="text-right font-bold">3 300</td></tr>
+                                            <tr class="bg-emerald-50 font-bold text-emerald-900"><td class="py-2">Total autour de l'axe</td><td class="text-right">1 980</td><td class="text-right">4 130</td><td class="text-right">6 110</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Bas de Page -->
+                <div class="flex justify-between pt-4 no-print">
+                    <button onclick="navigateTo(2)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Page 2
+                    </button>
+                    <button onclick="navigateTo(4)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md flex items-center gap-2 transition">
+                        Page 4 : Sécurité des déplacements (Enjeux & Systémique)
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ===================================================================== -->
+            <!-- PAGE 4 : SÉCURITÉ DES DÉPLACEMENTS — ENJEUX, DONNÉES & SYSTÉMIQUE     -->
+            <!-- ===================================================================== -->
+            <section id="page-4" class="page-section hidden space-y-8">
+                <!-- Bannière -->
+                <div class="bg-gradient-to-br from-rose-950 via-red-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-xs font-semibold">Page 4 / 6</span>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">Séance 3 (N. Clabaux)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Sécurité des Déplacements : Santé Publique et Approche Systémique</h1>
+                    <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        La sécurité est un pilier de la mobilité durable. Analyse des bilans (OMS, UE, ONISR), de la sous-estimation des blessés, des disparités de risque et des modèles d'analyse d'accidents (<strong>EDA</strong>, <strong>Van Elslande</strong>, <strong>Dominique Fleury</strong>).
+                    </p>
+                </div>
+
+                <!-- 4.1 Chiffres clés & Graphique ONISR -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 font-bold flex items-center justify-center">4.1</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Un enjeu majeur de santé publique (Monde, UE, France)</h2>
+                            <p class="text-xs text-slate-500">Chiffres OMS 2023, UE 2024 et ONISR 2024</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                            <div class="text-xs font-bold text-rose-700 uppercase">Monde (OMS 2023)</div>
+                            <div class="text-2xl font-extrabold text-rose-950 mt-1">1,2 M décès/an</div>
+                            <p class="text-xs text-slate-600 mt-1"><strong>1ère cause de décès chez les &lt;30 ans</strong> (12e tous âges). Inégalité : les pays riches ont 16% de la pop et 88% des routes revêtues, mais seulement <strong>8% des tués</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                            <div class="text-xs font-bold text-blue-700 uppercase">Europe (UE 2022)</div>
+                            <div class="text-2xl font-extrabold text-blue-950 mt-1">46 tués / M hab</div>
+                            <p class="text-xs text-slate-600 mt-1">La France est à <strong>48</strong> (56 en 2012). Meilleurs élèves : Norvège (21), Suède (22), Danemark (26). Plus élevé : Roumanie (86).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="text-xs font-bold text-amber-700 uppercase">Morbidité sous-estimée</div>
+                            <div class="text-2xl font-extrabold text-amber-950 mt-1">×4 blessés réels</div>
+                            <p class="text-xs text-slate-600 mt-1">En 2016 : <strong>72 645</strong> victimes recensées par la police vs <strong>~300 000</strong> estimées par <em>capture-recapture</em> (MAIS1+, Amoros et al. 2019). Cycliste se blessant seul : seulement <strong>2,1%</strong> de chance d'être enregistré !</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200">
+                            <div class="text-xs font-bold text-purple-700 uppercase">Nouveaux enjeux</div>
+                            <div class="text-2xl font-extrabold text-purple-950 mt-1">+3555% EDPM</div>
+                            <p class="text-xs text-slate-600 mt-1">Trottinettes/EDPM : 479 blessés (2018) → <strong>17 508</strong> (2023), <strong>37% de blessures à la tête</strong> (vs 27% vélo). Vélo : hausse des tués (~245 en 2022), ~1 accident/10 implique un VAE.</p>
+                        </div>
+                    </div>
+
+                    <!-- Graphique ONISR 1952 - 2023 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="text-sm font-bold text-slate-800 mb-1">France (ONISR) : Évolution comparée de la mortalité (tués à 30j) et du trafic motorisé (1952–2023)</h3>
+                        <p class="text-xs text-slate-500 mb-3">Malgré un trafic multiplié par 20, le taux de tués par milliard de véh.km a chuté de 230 (1952) à 77 (1972) puis 5,2 (2023).</p>
+                        <div class="h-64 relative"><canvas id="chartONISR"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- 4.2 Disparités de risque, Psychotropes & Conséquences (ESPARR) -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 font-bold flex items-center justify-center">4.2</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Disparités de risque, Psychotropes et Conséquences Humaines</h2>
+                            <p class="text-xs text-slate-500">Risque relatif par mode, Alcool vs THC, et suivi de la cohorte ESPARR</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Tableau risque par mode -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-sm text-slate-800">Risque relatif de blessure selon le mode (Registre du Rhône, réf. Voiture = 1,0)</h3>
+                            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                                <table class="w-full text-xs text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-100 text-slate-700 border-b">
+                                            <th class="p-2.5">Mode de déplacement</th>
+                                            <th class="p-2.5 text-center">Par km parcouru</th>
+                                            <th class="p-2.5 text-center">Par heure passée</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr><td class="p-2.5 font-medium">🚗 Automobilistes (réf.)</td><td class="p-2.5 text-center">1,0</td><td class="p-2.5 text-center">1,0</td></tr>
+                                        <tr><td class="p-2.5 font-medium">🚶 Piétons</td><td class="p-2.5 text-center font-bold text-amber-700">6,0</td><td class="p-2.5 text-center text-emerald-700">0,8</td></tr>
+                                        <tr><td class="p-2.5 font-medium">🚲 Cyclistes</td><td class="p-2.5 text-center font-bold text-orange-700">10,3</td><td class="p-2.5 text-center font-bold">3,1</td></tr>
+                                        <tr class="bg-rose-50"><td class="p-2.5 font-bold text-rose-900">🏍️ Deux-roues motorisés (2RM)</td><td class="p-2.5 text-center font-extrabold text-rose-700">26,5</td><td class="p-2.5 text-center font-extrabold text-rose-700">33,9</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-[11px] text-slate-500"><em>Note sécurité systémique (Amalberti, 2012) :</em> La sécurité routière (~10⁻⁴) est bien moins sûre que l'aviation civile, le rail français ou le nucléaire (~10⁻⁶).</p>
+                        </div>
+
+                        <!-- Psychotropes & ESPARR -->
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 text-xs space-y-1.5">
+                                <h4 class="font-bold text-rose-950 text-sm">🍷 Psychotropes (ONISR 2019)</h4>
+                                <p>• <strong>Alcool (&gt;0,5 g/l) :</strong> 10% des accidents corporels et <strong>25% des accidents mortels</strong>. Sur-risque global <strong>×17,8</strong> avec un fort effet dose : ×6,4 (0,5–0,8 g/l) → ×8,3 (0,8–1,2) → ×24,4 (1,2–2) → <strong>×44,4 (&gt;2 g/l)</strong>.</p>
+                                <p>• <strong>Cannabis (THC) :</strong> <strong>8% des accidents mortels</strong>. Sur-risque <strong>×1,65</strong> (pas d'effet dose démontré).</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                                <h4 class="font-bold text-slate-900 text-sm">🏥 Conséquences lourdes : Cohorte ESPARR (Rhône, M. Hours 2014)</h4>
+                                <p>Suivi de 1 372 victimes sur 5 ans : à 1 an, <strong>6 personnes sur 10</strong> n'ont pas retrouvé leur état de santé (37% encore à 3 ans) ; <strong>1 blessé grave (MAIS3+) sur 4</strong> est toujours en arrêt de travail ; <strong>45%</strong> des NISS9+ subissent une perturbation affective/rupture ; <strong>46% des aidants</strong> développent un problème de santé.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.3 Approche Systémique : EDA, Van Elslande & Chaîne de Fleury -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">4.3</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">L'accident comme révélateur de dysfonctionnements (Approche Systémique)</h2>
+                            <p class="text-xs text-slate-500">Dépasser la seule « faute du conducteur » pour agir sur l'aménagement</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Système H-V-E -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <h3 class="font-bold text-slate-900 text-sm">1. Le système élémentaire H–V–E (Van Elslande, 2002)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                La conduite urbaine est une activité <em>contre-nature</em> qui surexploite nos capacités physiologiques (vitesse, interactions, anticipation). L'accident résulte d'une rupture d'équilibre entre 3 pôles :
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold pt-1">
+                                <div class="p-3 rounded-xl bg-red-100 text-red-900 border border-red-200">H<br><span class="font-normal text-[11px]">Humain (traitement info, automatismes)</span></div>
+                                <div class="p-3 rounded-xl bg-blue-100 text-blue-900 border border-blue-200">V<br><span class="font-normal text-[11px]">Véhicule (guidage, feedback)</span></div>
+                                <div class="p-3 rounded-xl bg-amber-100 text-amber-900 border border-amber-200">E<br><span class="font-normal text-[11px]">Environnement (lisibilité route/rue)</span></div>
+                            </div>
+                            <p class="text-xs text-slate-700 pt-1">
+                                <strong>Méthode des EDA (Études Détaillées d'Accidents, LMA Salon-de-Provence) :</strong> équipes pluridisciplinaires (psychologues + techniciens) intervenant 24h/24 en synchrone avec le SDIS 13 dans un rayon de 15 km pour reconstituer les mécanismes d'accidents.
+                            </p>
+                        </div>
+
+                        <!-- Chaîne de Dominique Fleury (1998) -->
+                        <div class="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2.5">
+                            <h3 class="font-bold text-indigo-950 text-sm">2. Macro-régulation & Micro-régulation (Dominique Fleury, 1998)</h3>
+                            <p class="text-xs text-slate-600">L'insécurité se joue à 5 échelles emboîtées, de l'urbanisme jusqu'à l'équipement de détail :</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="flex items-center gap-2 bg-orange-100/90 p-2 rounded-lg border border-orange-200">
+                                    <span class="font-bold text-orange-900 w-28 shrink-0">1. Urbanisme</span>
+                                    <span class="text-slate-800">Forme urbaine, foncier → <em>Demande en déplacements</em></span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-orange-100/60 p-2 rounded-lg border border-orange-200">
+                                    <span class="font-bold text-orange-900 w-28 shrink-0">2. Gest. déplac.</span>
+                                    <span class="text-slate-800">Politique de déplacements → <em>Choix modal</em></span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-amber-100/80 p-2 rounded-lg border border-amber-200">
+                                    <span class="font-bold text-amber-900 w-28 shrink-0">3. Espace public</span>
+                                    <span class="text-slate-800">Plan de circulation (réseau) → <em>Choix d'itinéraire</em></span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-yellow-100/70 p-2 rounded-lg border border-yellow-200">
+                                    <span class="font-bold text-yellow-900 w-28 shrink-0">4. Voirie</span>
+                                    <span class="text-slate-800">Aménagement de rue → <em>Vitesse, attentes</em></span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-yellow-50 p-2 rounded-lg border border-yellow-200">
+                                    <span class="font-bold text-yellow-900 w-28 shrink-0">5. Équipement</span>
+                                    <span class="text-slate-800">Aménagement de détail → <em>Conflits, choc</em></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Bas de Page -->
+                <div class="flex justify-between pt-4 no-print">
+                    <button onclick="navigateTo(3)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Page 3
+                    </button>
+                    <button onclick="navigateTo(5)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md flex items-center gap-2 transition">
+                        Page 5 : Aménagement, Vitesse & Vélo
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ===================================================================== -->
+            <!-- PAGE 5 : AMÉNAGEMENT, FORMES URBAINES, VITESSE ET CYCLABILITÉ         -->
+            <!-- ===================================================================== -->
+            <section id="page-5" class="page-section hidden space-y-8">
+                <!-- Bannière -->
+                <div class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">Page 5 / 6</span>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">Séance 3 — Suite (N. Clabaux)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Incidences de l'Aménagement : Formes Urbaines, Vitesse et Vélo</h1>
+                    <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        De l'étalement urbain du Pays Salonais aux zones apaisées (Zone 30, Woonerf) et aux aménagements cyclables : découvrez les preuves scientifiques, les <strong>effets paradoxaux</strong> et deux <strong>outils interactifs</strong>.
+                    </p>
+                </div>
+
+                <!-- 5.1 Formes urbaines et sécurité -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center">5.1</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Formes urbaines & Étalement urbain : quelle influence sur la sécurité ?</h2>
+                            <p class="text-xs text-slate-500">Étude du Pays Salonais (Millot, 2003 ; Dubreuil-Szymanski, 2022-2026) et typologie des 4 formes résidentielles</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <!-- Cas Pays Salonais -->
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+                            <h3 class="font-bold text-amber-950 text-sm">📍 Situation concrète : Étalement urbain autour de Salon-de-Provence</h3>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                L'explosion de la tâche urbaine (1950 → 2021) dans les communes périphériques (Eyguières, Pélissanne, Grans, Lançon...) a entraîné une forte hausse du trafic sur les routes départementales radiales (+4,2% à +6,9%/an, supérieure à la moyenne nationale).
+                            </p>
+                            <ul class="text-xs text-slate-700 list-disc pl-4 space-y-1">
+                                <li><strong>Phase 1 (jusqu'aux années 90) :</strong> Dégradation de la sécurité routière supérieure à la référence nationale, notamment aux accès directs de lotissements sur des RD rapides (ex: accident VL/moto à Eyguières sur la D569).</li>
+                                <li><strong>Phase 2 (1990–2023) :</strong> Amélioration nette grâce à la <strong>régulation par les gestionnaires</strong> (création de <strong>13 giratoires</strong> sur les liaisons, contre 0 avant 1984).</li>
+                            </ul>
+                        </div>
+
+                        <!-- 4 formes résidentielles -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <h3 class="font-bold text-slate-900 text-sm">🏘️ Les 4 formes urbaines résidentielles : « Pas de forme plus sûre qu'une autre »</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                L'étude compare 4 formes : <strong>Habitat traditionnel</strong> (trame dense/maillée), <strong>Grand ensemble</strong> (barres/tours, voies de distribution), <strong>Pavillonnaire</strong> (impasses/raquettes), <strong>Ville nouvelle</strong> (séparation stricte).
+                            </p>
+                            <p class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200">
+                                <strong>Enseignement clé :</strong> Aucune forme n'est intrinsèquement plus sûre ; chacune <em>déplace</em> et <em>transforme</em> la nature des accidents :
+                                <br>• <em>Traditionnel :</em> accidents diffus sur la voirie interne et aux carrefours.
+                                <br>• <em>Grand ensemble / Pavillonnaire :</em> voies internes calmes, mais <strong>accidents concentrés et plus graves</strong> aux points de raccordement avec les axes de transit périphériques !
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5.2 Outil Interactif : Laboratoire Vitesse & Zones Apaisées -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 font-bold flex items-center justify-center">5.2</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Vitesse, Physique du Choc et Zones de Circulation Apaisée</h2>
+                            <p class="text-xs text-slate-500">Décret 2008-754, énergie cinétique (Ec = ½mv²), focus attentionnel (Van Elslande)</p>
+                        </div>
+                    </div>
+
+                    <!-- SIMULATEUR INTERACTIF DE VITESSE -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="font-bold text-base flex items-center gap-2">
+                                <span>⚡</span> Laboratoire interactif : Impact de la vitesse en ville
+                            </h3>
+                            <span id="speed-zone-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">Zone 30</span>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex justify-between items-end mb-2">
+                                <label class="text-xs text-slate-300 font-medium">Faites glisser pour modifier la vitesse du véhicule :</label>
+                                <span id="speed-display" class="text-3xl font-extrabold text-blue-400">30 km/h</span>
+                            </div>
+                            <input type="range" id="speed-slider" min="20" max="90" step="5" value="30" oninput="updateSpeedLab()" class="w-full accent-blue-500 cursor-pointer h-2 bg-slate-700 rounded-lg">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>20 km/h (Rencontre)</span>
+                                <span>30 km/h (Zone 30)</span>
+                                <span>50 km/h (Ville)</span>
+                                <span>70 km/h</span>
+                                <span>90 km/h</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <div class="text-[11px] text-slate-400 uppercase font-semibold">Distance d'arrêt (sol mouillé, 1s réact.)</div>
+                                <div id="lab-stop-dist" class="text-2xl font-extrabold text-amber-400 mt-1">15 m</div>
+                                <div id="lab-stop-detail" class="text-[11px] text-slate-400 mt-0.5">Réaction : 8m + Freinage : 7m</div>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <div class="text-[11px] text-slate-400 uppercase font-semibold">Probabilité de décès piéton (choc)</div>
+                                <div id="lab-fatality" class="text-2xl font-extrabold text-emerald-400 mt-1">~2 %</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Courbe de Davis (2001) / OCDE</div>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                                <div class="text-[11px] text-slate-400 uppercase font-semibold">Énergie cinétique (base 30 km/h = 1)</div>
+                                <div id="lab-energy" class="text-2xl font-extrabold text-blue-300 mt-1">× 1,0</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Proportionnelle au carré (v²)</div>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-slate-700 flex flex-col justify-between">
+                                <div class="text-[11px] text-slate-400 uppercase font-semibold">Champ visuel (Effet tunnel)</div>
+                                <div class="flex items-center gap-3 mt-1">
+                                    <div class="w-12 h-12 rounded-full bg-slate-950 border border-slate-600 flex items-center justify-center overflow-hidden shrink-0">
+                                        <div id="lab-vision-circle" class="rounded-full bg-blue-400/80 transition-all duration-300" style="width: 38px; height: 38px;"></div>
+                                    </div>
+                                    <div id="lab-vision-text" class="text-xs font-bold text-slate-200">Large (~100°)<br><span class="font-normal text-[10px] text-slate-400">Bonne détection latérale</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau comparatif des Zones Apaisées -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                    <th class="p-3 font-bold">Zone (Décret 2008-754)</th>
+                                    <th class="p-3 font-bold text-center">Vitesse max</th>
+                                    <th class="p-3 font-bold">Priorités & Statut des usagers</th>
+                                    <th class="p-3 font-bold">Aménagement & Effets sécurité</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="p-3 font-bold text-blue-900">Zone 30</td>
+                                    <td class="p-3 text-center font-bold">30 km/h</td>
+                                    <td class="p-3">Séparation traditionnelle (piétons sur trottoirs). <strong>Double-sens cyclable</strong> de droit. Priorité à droite ou giratoires.</td>
+                                    <td class="p-3">Pas de passages piétons systématiques, ralentisseurs physiques obligatoires pour crédibilité. <strong>Effets (Elvik) : -24% d'accidents</strong> en résidentiel, <strong>-35%</strong> sur voies principales.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-indigo-900">Zone de rencontre<br><span class="text-[11px] font-normal text-slate-500">(« Naked streets »)</span></td>
+                                    <td class="p-3 text-center font-bold">20 km/h</td>
+                                    <td class="p-3"><strong>Piétons autorisés sur la chaussée et prioritaires</strong> sur tous les véhicules (sauf tramway). Double-sens cyclable de droit.</td>
+                                    <td class="p-3">Plateau partagé sans trottoir marqué, stationnement uniquement sur emplacements aménagés. Inspiré du <strong>Woonerf</strong> (cour résidentielle, Delft, Pays-Bas).</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-emerald-900">Aire piétonne</td>
+                                    <td class="p-3 text-center font-bold">Allure du pas</td>
+                                    <td class="p-3">Espace dédié aux piétons (prioritaires). Véhicules motorisés limités à la desserte interne (livraisons/riverains).</td>
+                                    <td class="p-3">Aucun stationnement motorisé. <strong>Effets : -60% d'accidents</strong> sur place (et <strong>-25%</strong> net en incluant les rues adjacentes).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Efficacité comparée : Mountain et al. (2005) -->
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl text-xs sm:text-sm text-slate-700">
+                        <strong>📊 Radars vs Aménagements physiques (Mountain et al., 2005 sur routes à 30 mph) :</strong>
+                        Les <strong>aménagements verticaux</strong> (ralentisseurs, plateaux) sont les plus efficaces (<strong>-44 % d'accidents corporels</strong>, -35 % de tués/blessés graves, -38 % de vitesse), devant les <strong>aménagements horizontaux</strong> (chicanes, -29 % d'accidents) et les <strong>radars automatiques</strong> (-22 % d'accidents, -17 % de vitesse).
+                    </div>
+                </div>
+
+                <!-- 5.3 Aménagements Cyclables & Outil Matrice CEREMA -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">5.3</span>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Aménagements Cyclables : Obligation, Sélecteur CEREMA & Paradoxes</h2>
+                            <p class="text-xs text-slate-500">Art. L228-2 Code env. (LAURE 1996 + LOM 2019), Sécurité par le nombre & Études scientifiques</p>
+                        </div>
+                    </div>
+
+                    <!-- Outil Interactif : Sélecteur d'aménagement cyclable CEREMA (Diapo 63) -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-cyan-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h3 class="font-bold text-emerald-950 text-sm sm:text-base">🚲 Outil interactif : Quel aménagement cyclable choisir ? (Matrice CEREMA 2021)</h3>
+                            <span class="text-xs bg-white px-2.5 py-1 rounded-full border border-emerald-200 font-semibold text-emerald-800">Entre séparation et mixité</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">1. Vitesse pratiquée (V85)</label>
+                                <select id="cerema-v85" onchange="updateCerema()" class="w-full p-2.5 rounded-lg border border-emerald-300 bg-white text-xs font-medium">
+                                    <option value="30">≤ 30 km/h</option>
+                                    <option value="50" selected>50 km/h</option>
+                                    <option value="70">70 / 80 km/h</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2. Trafic motorisé (véh/jour)</label>
+                                <select id="cerema-trafic" onchange="updateCerema()" class="w-full p-2.5 rounded-lg border border-emerald-300 bg-white text-xs font-medium">
+                                    <option value="low">Faible (&lt; 1500–2000 véh/j)</option>
+                                    <option value="med" selected>Modéré (1500 à 6000 véh/j)</option>
+                                    <option value="high">Élevé (&gt; 4000–6000 véh/j)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">3. Débit cycliste souhaité</label>
+                                <select id="cerema-velo" onchange="updateCerema()" class="w-full p-2.5 rounded-lg border border-emerald-300 bg-white text-xs font-medium">
+                                    <option value="sec">Réseau secondaire (&lt; 750 vélos/j)</option>
+                                    <option value="prin" selected>Réseau principal (500–3000 vélos/j)</option>
+                                    <option value="hns">Haut Niveau de Service (&gt; 2000 vélos/j)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-emerald-200 flex items-start gap-3">
+                            <span class="text-2xl">✅</span>
+                            <div>
+                                <div class="text-xs font-bold text-slate-500 uppercase">Préconisation CEREMA :</div>
+                                <div id="cerema-result" class="text-base font-extrabold text-emerald-800 mt-0.5">Piste cyclable ou Bande cyclable</div>
+                                <div id="cerema-desc" class="text-xs text-slate-600 mt-1">Piste cyclable unidirectionnelle : largeur recommandée 2,5 m (2,0 m mini), séparée par bordure chanfreinée (25-50%) + bande tampon 50 cm mini si stationnement.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordéon : Typologie & Effets paradoxaux des aménagements cyclables -->
+                    <div class="accordion-item border border-slate-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleAccordion(this)" class="w-full px-5 py-3.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition">
+                            <span class="font-bold text-sm text-slate-800">🔬 Approfondir : Effets paradoxaux des aménagements cyclables (Elvik, Summala, Lyon/Marseille)</span>
+                            <svg class="accordion-chevron w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="accordion-content bg-white px-5">
+                            <div class="py-4 space-y-4 text-xs sm:text-sm text-slate-700">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                                        <h4 class="font-bold text-slate-900">1. Méta-analyse d'Elvik et al. (2009)</h4>
+                                        <p>• <strong>Bandes cyclables :</strong> baisse globale de -21% des accidents corporels tous types, et -25% pour les cyclistes aux intersections (hors feux).</p>
+                                        <p>• <strong>Pistes cyclables (séparées) :</strong> baisse en section courante (<strong>-11%</strong>), mais <strong>HAUSSE de +24% des accidents de cyclistes aux intersections !</strong> (masquage, perte de visibilité mutuelle, surtout en piste bidirectionnelle).</p>
+                                        <p>• <strong>Double-sens cyclable :</strong> hausse brute du nombre d'accidents (+30% sauf rues ex-double-sens) liée à la hausse du trafic vélo, <em>mais pas de hausse du risque individuel</em>.</p>
+                                        <p>• <strong>SAS vélos :</strong> pas d'effet statistique significatif démontré sur les accidents.</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 space-y-1.5">
+                                        <h4 class="font-bold text-rose-950">2. Études comportementales & Locales</h4>
+                                        <p>• <strong>Summala et al. (1996, Helsinki) :</strong> Sur une piste bidirectionnelle en carrefour non-feutré, le cas d'accident ultra-dominant (<em>n=27</em>) est le conducteur qui tourne à droite et percute un cycliste venant de sa droite. <em>Raison :</em> balayage visuel sélectif focalisé à gauche (d'où viennent les voitures dangereuses).</p>
+                                        <p>• <strong>Parkin & Meyers (2010) :</strong> Les bandes cyclables peuvent parfois réduire la distance de dépassement des voitures (faux sentiment de séparation).</p>
+                                        <p>• <strong>Étude Lyon vs Marseille (Pillonnet, 2022) & Ottawa/Toronto :</strong> La <strong>voie verte</strong> est l'aménagement le plus sûr (RR = 0,46). À l'inverse, <strong>rouler sur le trottoir</strong> multiplie le risque de blessure/chute (RR = 3,00 à Marseille ; +300% à +540% au Canada).</p>
+                                    </div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <strong>💡 Deux notions bonus à citer en copie :</strong>
+                                    <br>• <strong>Sécurité par le nombre (« Safety in numbers ») :</strong> À Lyon (2004-2017), le trafic vélo a été multiplié par 4,3 alors que les accidents n'ont augmenté que de +70% : plus il y a de cyclistes, plus les conducteurs s'attendent à en voir et adaptent leur vigilance.
+                                    <br>• <strong>Giratoire à îlots intra-annulaires (type hollandais) & Giratoires :</strong> En France, priorité à l'anneau depuis 1984 (5 000 giratoires en 1996, ~10 fois plus aujourd'hui). L'aménagement d'une piste annulaire extérieure avec îlots séparateurs sécurise les traversées cyclistes.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Bas de Page -->
+                <div class="flex justify-between pt-4 no-print">
+                    <button onclick="navigateTo(4)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Page 4
+                    </button>
+                    <button onclick="navigateTo(6)" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md flex items-center gap-2 transition">
+                        Page 6 : Grand Quiz Examen & Glossaire
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ===================================================================== -->
+            <!-- PAGE 6 : GRAND QUIZ D'EXAMEN & GLOSSAIRE / AUTEURS                    -->
+            <!-- ===================================================================== -->
+            <section id="page-6" class="page-section hidden space-y-8">
+                <!-- Bannière -->
+                <div class="bg-gradient-to-br from-emerald-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">Page 6 / 6</span>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-semibold">Validation des acquis</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Quiz d'Entraînement Master 1 & Glossaire / Auteurs Clés</h1>
+                    <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+                        Teste tes connaissances sur les 4 séances avec ce QCM corrigé, puis révise tous les sigles et références bibliographiques incontournables pour briller dans ta copie.
+                    </p>
+                </div>
+
+                <!-- 6.1 QCM Interactif -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">★</span>
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900">QCM de Révision (8 questions transversales)</h2>
+                                <p class="text-xs text-slate-500">Clique sur une réponse pour obtenir immédiatement la correction détaillée</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="quiz-score" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Score : 0 / 8</span>
+                            <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">Recommencer</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-4">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+
+                <!-- 6.2 Glossaire & Auteurs filtrables -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">📚 Glossaire des Sigles & Auteurs à citer</h2>
+                            <p class="text-xs text-slate-500">Utilise la barre de recherche pour retrouver instantanément un sigle ou un chercheur</p>
+                        </div>
+                        <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Rechercher (ex: Dupuy, AOM, TCSP, Fleury...)" class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+
+                <!-- Navigation Bas de Page -->
+                <div class="flex justify-between pt-4 no-print">
+                    <button onclick="navigateTo(5)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Page 5
+                    </button>
+                    <button onclick="navigateTo(1)" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center gap-2 transition">
+                        Retour au début (Page 1)
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT (NAVIGATION, GRAPHIQUES, OUTILS INTERACTIFS, QUIZ) -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 1. GESTION DE LA NAVIGATION MULTI-PAGES ---
+        let currentPage = 1;
+        const visitedPages = new Set([1]);
+        const chartsInitialized = {};
+
+        function navigateTo(pageNum) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`page-${pageNum}`);
+            if (target) target.classList.remove('hidden');
+
+            currentPage = pageNum;
+            visitedPages.add(pageNum);
+
+            // Mise à jour des boutons de navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const p = parseInt(btn.getAttribute('data-page'));
+                const badge = btn.querySelector('span');
+                if (p === pageNum) {
+                    btn.className = 'nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all bg-blue-600 text-white shadow-md';
+                    badge.className = 'w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5';
+                } else {
+                    btn.className = 'nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium flex items-start gap-3 transition-all text-slate-300 hover:bg-slate-800 hover:text-white';
+                    badge.className = p === 6
+                        ? 'w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5'
+                        : 'w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5';
+                }
+            });
+
+            // Progression
+            const pct = Math.round((visitedPages.size / 6) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${visitedPages.size} / 6`;
+
+            // Fermer sidebar mobile si ouverte
+            closeMobileSidebar();
+
+            // Remonter en haut de page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Initialiser les graphiques de la page à la demande (pour garantir un rendu Chart.js parfait)
+            initChartsForPage(pageNum);
+        }
+
+        // Menu Mobile
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+        function closeMobileSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+        document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+        overlay.addEventListener('click', closeMobileSidebar);
+
+        // --- 2. ACCORDÉONS (DÉROULÉS POUR APPROFONDIR) ---
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            item.classList.toggle('open');
+        }
+
+        let allExpanded = false;
+        function toggleAllAccordions() {
+            const currentSec = document.getElementById(`page-${currentPage}`);
+            const items = currentSec.querySelectorAll('.accordion-item');
+            allExpanded = !allExpanded;
+            items.forEach(item => {
+                if (allExpanded) item.classList.add('open');
+                else item.classList.remove('open');
+            });
+            document.getElementById('toggle-acc-label').textContent = allExpanded ? 'Tout replier sur la page' : 'Tout déplier sur la page';
+        }
+
+        // --- 3. OUTIL PAGE 1 : COMPTEUR DE DÉPLACEMENTS ---
+        function revealTrip(id) {
+            const el = document.getElementById(`trip-ans-${id}`);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        // --- 4. OUTIL PAGE 2 : MODÈLE RADIO-CONCENTRIQUE INTERACTIF ---
+        const ringData = {
+            1: {
+                badge: 'Anneau 1 — Hypercentre',
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                title: 'Anneau dit « de protection »',
+                desc: "Il ceinture l'hypercentre pour le protéger de la pénétration automobile de transit tout en maintenant l'accès des commerces et riverains.",
+                points: [
+                    '<strong>Plan de circulation « coercitif »</strong> (dissuader la traversée, cf. Rennes).',
+                    '<strong>Stationnement maîtrisé :</strong> parkings souterrains à forte rotation pour consommateurs, payant généralisé sur voirie, réorganisation résident.',
+                    '<strong>Apaisement :</strong> aires piétonnes, zones 30, zones de rencontre.',
+                    '<strong>TCSP de surface</strong> (tramway) convergeant vers le cœur de ville.'
+                ]
+            },
+            2: {
+                badge: 'Anneau 2 — Première couronne',
+                badgeClass: 'bg-blue-100 text-blue-800',
+                title: 'Anneau dit « de desserte »',
+                desc: "Il répond à la volonté d'organiser les déplacements inter-quartiers, qui ont sinon tendance soit à saturer les axes dédiés au transit, soit à couper par le centre-ville.",
+                points: [
+                    'Joue le rôle de distributeur interne entre les différents quartiers de la ville.',
+                    'Accueille souvent le <strong>bouclage</strong> de tronçons manquants (ex: Boulevard Bleu à Angoulême, liaison gare à Niort).',
+                    'Point d’articulation clé où s’implantent les <strong>Parcs Relais (P+R)</strong> et Pôles d’Échanges (PE).'
+                ]
+            },
+            3: {
+                badge: 'Anneau 3 — Grande périphérie',
+                badgeClass: 'bg-slate-200 text-slate-800',
+                title: 'Anneau dit « de contournement » (Rocade)',
+                desc: "À l'échelle de l'agglomération, autoroutes et rocades protègent la ville des flux de transit tout en la connectant aux axes nationaux et aux nœuds stratégiques (ZAC, gares TGV, aéroports).",
+                points: [
+                    'Programmation de nouvelles rocades ou réalisation des maillons manquants (ex: Contournement Nord de Niort, Rocade éloignée de Reims).',
+                    'Mobilisation de la rhétorique du <strong>« boulevard urbain »</strong> pour faire accepter politiquement la création de nouvelles voiries.',
+                    'Effet ambivalent : sécurise le centre mais facilite l’étalement périurbain.'
+                ]
+            },
+            4: {
+                badge: 'Rayons pénétrants & Intermodalité',
+                badgeClass: 'bg-rose-100 text-rose-800',
+                title: 'Rayons pénétrants, P+R et Pôles d’Échanges (PE)',
+                desc: "Les rayons assurent l'accessibilité vers le centre-ville selon un gradient centre-périphérie, tout en cherchant à réguler l'afflux automobile.",
+                points: [
+                    '<strong>Régulation automobile :</strong> modération/requalification des pénétrantes autoroutières, profil de chaussée, tunnels.',
+                    '<strong>Réseau TC hiérarchisé :</strong> TCSP lourd (Tram/Métro) au centre, prolongé en périphérie par le Tram-train ou relayé par le bus.',
+                    '<strong>Pôles d’échanges (C. Richer, 2007) :</strong> à la fois nœuds techniques d’intermodalité (VP/Bus/TER) et lieux urbains stratégiques.'
+                ]
+            }
+        };
+
+        function selectRing(id) {
+            const d = ringData[id];
+            const box = document.getElementById('ring-info');
+            box.innerHTML = `
+                <span class="px-2.5 py-1 rounded-md ${d.badgeClass} text-xs font-bold">${d.badge}</span>
+                <h3 class="text-lg font-bold text-slate-900 mt-2">${d.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${d.desc}</p>
+                <ul class="mt-3 space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                    ${d.points.map(p => `<li>${p}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        // --- 5. OUTIL PAGE 3 : SIMULATEUR VERSEMENT MOBILITÉ ---
+        function calcVM() {
+            const rate = parseFloat(document.getElementById('vm-zone').value);
+            const masse = parseInt(document.getElementById('vm-masse').value);
+            const result = Math.round(masse * (rate / 100));
+
+            document.getElementById('vm-masse-val').textContent = masse.toLocaleString('fr-FR') + ' €';
+            document.getElementById('vm-rate-display').textContent = rate.toFixed(2).replace('.', ',') + ' %';
+            document.getElementById('vm-result-display').textContent = result.toLocaleString('fr-FR') + ' € / an';
+        }
+
+        // --- 6. OUTIL PAGE 5 : LABORATOIRE DE LA VITESSE ---
+        function updateSpeedLab() {
+            const v = parseInt(document.getElementById('speed-slider').value);
+            document.getElementById('speed-display').textContent = `${v} km/h`;
+
+            // Distance réaction (1s) + freinage sur sol mouillé (formule physique cohérente avec le graphe OCDE du cours)
+            const vMs = v / 3.6;
+            const dReact = Math.round(vMs * 1.0);
+            const dBrake = Math.round((vMs * vMs) / (2 * 5.0)); // décélération ~5 m/s² sur mouillé
+            const dTotal = dReact + dBrake;
+            document.getElementById('lab-stop-dist').textContent = `${dTotal} m`;
+            document.getElementById('lab-stop-detail').textContent = `Réaction : ${dReact}m + Freinage : ${dBrake}m`;
+
+            // Probabilité décès piéton (approximation courbe sigmoïde de Davis 2001 présente dans le cours)
+            const fatalityProb = Math.round(100 / (1 + Math.exp(-0.125 * (v - 66))));
+            const fatEl = document.getElementById('lab-fatality');
+            fatEl.textContent = fatalityProb < 2 ? '< 2 %' : `~${fatalityProb} %`;
+            if (fatalityProb < 10) fatEl.className = 'text-2xl font-extrabold text-emerald-400 mt-1';
+            else if (fatalityProb < 40) fatEl.className = 'text-2xl font-extrabold text-amber-400 mt-1';
+            else fatEl.className = 'text-2xl font-extrabold text-rose-500 mt-1';
+
+            // Énergie cinétique relative à 30 km/h
+            const energyRatio = ((v * v) / (30 * 30)).toFixed(1).replace('.', ',');
+            document.getElementById('lab-energy').textContent = `× ${energyRatio}`;
+
+            // Badge zone
+            const badge = document.getElementById('speed-zone-badge');
+            if (v <= 20) { badge.textContent = 'Zone de rencontre'; badge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold'; }
+            else if (v <= 30) { badge.textContent = 'Zone 30'; badge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold'; }
+            else if (v <= 50) { badge.textContent = 'Agglomération (50 km/h)'; badge.className = 'px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold'; }
+            else { badge.textContent = 'Axe rapide / Hors agglo'; badge.className = 'px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-bold'; }
+
+            // Vision tunnel (Van Elslande)
+            const circle = document.getElementById('lab-vision-circle');
+            const vText = document.getElementById('lab-vision-text');
+            const size = Math.max(12, Math.round(44 - (v - 20) * 0.45));
+            circle.style.width = `${size}px`;
+            circle.style.height = `${size}px`;
+            if (v <= 30) vText.innerHTML = 'Large (~100°)<br><span class="font-normal text-[10px] text-slate-400">Bonne détection latérale</span>';
+            else if (v <= 50) vText.innerHTML = 'Moyen (~75°)<br><span class="font-normal text-[10px] text-slate-400">Vigilance réduite sur bords</span>';
+            else vText.innerHTML = 'Étroit (&lt;45°)<br><span class="font-normal text-[10px] text-rose-300">Effet tunnel marqué !</span>';
+        }
+
+        // --- 7. OUTIL PAGE 5 : SÉLECTEUR CEREMA ---
+        function updateCerema() {
+            const v = document.getElementById('cerema-v85').value;
+            const t = document.getElementById('cerema-trafic').value;
+            const b = document.getElementById('cerema-velo').value;
+
+            let title = '';
+            let desc = '';
+
+            if (v === '30') {
+                if (t === 'high') {
+                    title = 'Piste cyclable ou Bande cyclable';
+                    desc = 'Même à 30 km/h, un trafic motorisé élevé (>4000 véh/j) impose de séparer les flux pour garantir confort et sécurité.';
+                } else if (b === 'hns') {
+                    title = 'Vélorue ou Piste cyclable';
+                    desc = 'Pour un fort débit cycliste (>2000 vélos/j), privilégier la vélorue (priorité cycliste) ou une piste dédiée.';
+                } else if (t === 'med' && b === 'prin') {
+                    title = 'Bande cyclable ou Trafic mixte apaisé';
+                    desc = 'Cohabitation possible si les vitesses sont réellement maîtrisées ; bande cyclable recommandée pour le confort.';
+                } else {
+                    title = 'Trafic mixte ou Vélorue (Zone 30 / Double-sens cyclable)';
+                    desc = 'À faible vitesse (≤30 km/h) et faible trafic motorisé, la mixité sur chaussée apaisée est pertinente et évite les conflits de réinsertion.';
+                }
+            } else if (v === '50') {
+                if (t === 'low' && b !== 'hns') {
+                    title = 'Trafic mixte (ou Bande cyclable sur réseau principal)';
+                    desc = 'Possible uniquement sous 1500 véh/j. Attention au différentiel de vitesse avec les cyclistes vulnérables.';
+                } else if (t === 'med' && b !== 'hns') {
+                    title = 'Piste cyclable ou Bande cyclable';
+                    desc = 'Piste unidirectionnelle (2,5m recommandé / 2,0m mini) avec bordure chanfreinée et zone tampon ≥50cm si stationnement.';
+                } else {
+                    title = 'Piste cyclable obligatoire (Séparation physique)';
+                    desc = 'À 50 km/h avec fort trafic (>6000 véh/j) ou réseau vélo à Haut Niveau de Service, la séparation physique est indispensable.';
+                }
+            } else { // 70/80
+                if (t === 'low' && b === 'sec') {
+                    title = 'Trafic mixte / Chaussée à Voie Centrale Banalisée (CVCB) / Bande dérasée';
+                    desc = 'Hors agglomération à très faible trafic (<1000 véh/j), une CVCB ou une bande dérasée de droite (2m) peut suffire.';
+                } else if (t === 'med' && b !== 'hns') {
+                    title = 'Piste cyclable / Voie verte / Bande cyclable ou Bande dérasée de droite';
+                    desc = 'La voie verte (réservée aux piétons et non-motorisés) offre la meilleure sécurité (RR = 0,46).';
+                } else {
+                    title = 'Piste cyclable ou Voie verte (Séparation stricte)';
+                    desc = 'À 70-80 km/h et trafic élevé (>4000 véh/j), le différentiel de vitesse rend toute mixité très dangereuse.';
+                }
+            }
+
+            document.getElementById('cerema-result').textContent = title;
+            document.getElementById('cerema-desc').textContent = desc;
+        }
+
+        // --- 8. GRAPHIQUES CHART.JS ---
+        function initChartsForPage(pageNum) {
+            if (chartsInitialized[pageNum]) return;
+            chartsInitialized[pageNum] = true;
+
+            if (pageNum === 1) {
+                // Graphique 1 : Part modale vs Distances parcourues (2008)
+                new Chart(document.getElementById('chartModalVsKm'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Voiture (VP)', 'Marche & 2 roues', 'Transports collectifs'],
+                        datasets: [
+                            { label: 'Part modale (% déplacements)', data: [65, 26, 8], backgroundColor: '#3b82f6', borderRadius: 6 },
+                            { label: 'Part des distances (% km)', data: [83, 4, 13], backgroundColor: '#1e3a8a', borderRadius: 6 }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } }
+                    }
+                });
+
+                // Graphique 2 : Parc automobile
+                new Chart(document.getElementById('chartParcAuto'), {
+                    type: 'line',
+                    data: {
+                        labels: ['1960', '1982', '2011', '2019'],
+                        datasets: [{
+                            label: 'Millions de voitures particulières (VP)',
+                            data: [5, 20, 31, 37.8],
+                            borderColor: '#e11d48',
+                            backgroundColor: 'rgba(225, 29, 72, 0.12)',
+                            fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#e11d48'
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: { y: { beginAtZero: true, max: 45, ticks: { callback: v => v + ' M' } } }
+                    }
+                });
+            }
+
+            if (pageNum === 3) {
+                // Graphique TCSP
+                new Chart(document.getElementById('chartTCSP'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['1995 (9 réseaux, 180 km)', '2007 (21 réseaux, 556 km)'],
+                        datasets: [
+                            { label: 'Part de l’offre kilométrique TCSP', data: [15, 19], backgroundColor: '#6366f1', borderRadius: 6 },
+                            { label: 'Part des voyages captés par TCSP', data: [44, 55], backgroundColor: '#10b981', borderRadius: 6 }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: { y: { beginAtZero: true, max: 65, ticks: { callback: v => v + '%' } } }
+                    }
+                });
+
+                // Graphique Financement
+                new Chart(document.getElementById('chartFinancement'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Province (2012 — 9 Mds€)', 'Île-de-France (2010 — 8 Mds€)'],
+                        datasets: [
+                            { label: 'Versement Mobilité (VT)', data: [46, 37.6], backgroundColor: '#dc2626' },
+                            { label: 'Collectivités locales / État', data: [37, 20.6], backgroundColor: '#f59e0b' },
+                            { label: 'Recettes voyageurs (+ remb. empl. IdF)', data: [17, 38.9], backgroundColor: '#2563eb' },
+                            { label: 'Autres recettes', data: [0, 2.9], backgroundColor: '#94a3b8' }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10 } } } },
+                        scales: { x: { stacked: true, max: 100, ticks: { callback: v => v + '%' } }, y: { stacked: true } }
+                    }
+                });
+            }
+
+            if (pageNum === 4) {
+                // Graphique ONISR Mortalité vs Trafic
+                new Chart(document.getElementById('chartONISR'), {
+                    type: 'line',
+                    data: {
+                        labels: ['1952', '1962', '1972 (Pic)', '1982', '1992', '2001', '2012', '2019', '2020', '2023'],
+                        datasets: [
+                            {
+                                label: 'Personnes tuées (à 30 jours)',
+                                data: [7200, 11500, 18034, 13500, 9900, 8253, 3653, 3244, 2541, 3167],
+                                borderColor: '#e11d48', backgroundColor: 'rgba(225, 29, 72, 0.08)',
+                                yAxisID: 'y', tension: 0.25, borderWidth: 2.5, pointRadius: 4
+                            },
+                            {
+                                label: 'Trafic motorisé (Mds véh.km)',
+                                data: [31, 110, 235, 330, 440, 540, 580, 623, 511, 610],
+                                borderColor: '#2563eb', backgroundColor: 'transparent',
+                                yAxisID: 'y1', tension: 0.25, borderWidth: 2.5, borderDash: [5, 3], pointRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+                        scales: {
+                            y: { type: 'linear', position: 'left', beginAtZero: true, title: { display: true, text: 'Tués', color: '#e11d48', font: { size: 11 } } },
+                            y1: { type: 'linear', position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'Mds véh.km', color: '#2563eb', font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // --- 9. QUIZ INTERACTIF (PAGE 6) ---
+        const quizQuestions = [
+            {
+                q: "1. Selon Gabriel Dupuy, comment se mesure fondamentalement la « dépendance automobile » ?",
+                options: [
+                    "Par le nombre moyen de voitures par ménage (taux de motorisation).",
+                    "Par la différence entre l'accessibilité offerte à l'automobiliste et celle offerte au non-automobiliste.",
+                    "Par le montant total des taxes sur les carburants payées par un ménage."
+                ],
+                correct: 1,
+                expl: "Exact ! La dépendance automobile ne dépend pas uniquement du taux de motorisation, mais du différentiel d'accessibilité qui se creuse en faveur de la voiture (monopole radical d'Ivan Illitch)."
+            },
+            {
+                q: "2. Quelle loi a rendu le PDU obligatoire pour les agglomérations de plus de 100 000 habitants et introduit l'obligation d'itinéraires cyclables ?",
+                options: [
+                    "La loi LOTI (1982)",
+                    "La loi LAURE (1996)",
+                    "La loi SRU (2000)"
+                ],
+                correct: 1,
+                expl: "Bravo ! La loi LAURE (1996) sur l'air et l'utilisation rationnelle de l'énergie rend le PDU obligatoire (>100k hab) et crée l'article 20 (L228-2) sur les itinéraires cyclables."
+            },
+            {
+                q: "3. Dans le bilan des transports collectifs urbains (TCU), quelle est l'exception remarquable des lignes de TCSP (tram, métro, BHNS) ?",
+                options: [
+                    "Elles représentent 55% de l'offre kilométrique mais ne captent que 19% des voyages.",
+                    "Elles représentent 19% de l'offre kilométrique mais captent 55% des voyages (seules lignes « rentables »).",
+                    "Elles sont entièrement financées par les recettes commerciales des usagers."
+                ],
+                correct: 1,
+                expl: "Exact ! 19% de l'offre kilométrique pour 55% des voyages : c'est le seul segment où la fréquentation progresse plus vite que l'offre."
+            },
+            {
+                q: "4. En province, quelle est la première source de financement des transports collectifs urbains ?",
+                options: [
+                    "Les recettes commerciales (vente de tickets et abonnements).",
+                    "Les subventions directes de l'État.",
+                    "Le Versement Mobilité (ex-Versement Transport), payé par les employeurs (>9 salariés)."
+                ],
+                correct: 2,
+                expl: "Exact ! En province (2012), le Versement Mobilité représente 46% du financement, devant les collectivités (35%), les recettes commerciales (17%) et l'État (2%)."
+            },
+            {
+                q: "5. Que révèle la méthode « capture-recapture » (Amoros et al., 2019) sur les blessés de la route en France ?",
+                options: [
+                    "Que les forces de l'ordre surestiment le nombre de blessés de 20%.",
+                    "Que le nombre réel de blessés (MAIS1+) est près de 4 fois supérieur aux chiffres de la police (~300 000 vs 72 645), surtout pour les cyclistes seuls.",
+                    "Que les piétons ne sont jamais comptabilisés dans les bilans de l'ONISR."
+                ],
+                correct: 1,
+                expl: "Bravo ! Il existe de forts biais de sélection : un cycliste qui se blesse seul n'a que 2,1% de probabilité d'être enregistré par les forces de l'ordre."
+            },
+            {
+                q: "6. Dans la méta-analyse d'Elvik et al. (2009), quel effet paradoxal est observé avec les pistes cyclables séparées ?",
+                options: [
+                    "Une baisse des accidents de cyclistes en section courante (-11%), mais une HAUSSE aux intersections (+24%).",
+                    "Une hausse des accidents en section courante (+24%) et une baisse aux intersections (-11%).",
+                    "Une disparition totale des accidents de cyclistes (-95%)."
+                ],
+                correct: 0,
+                expl: "Exact ! Les pistes séparées sécurisent la section courante mais posent des problèmes de visibilité et de balayage visuel aux intersections (cf. Summala et al., 1996)."
+            },
+            {
+                q: "7. Quelle est la règle spécifique de la « Zone de rencontre » (Décret 2008-754) ?",
+                options: [
+                    "Vitesse limitée à 30 km/h, piétons obligatoirement sur le trottoir.",
+                    "Vitesse limitée à 20 km/h, piétons autorisés sur la chaussée et prioritaires sur tous les véhicules (sauf tramway).",
+                    "Accès interdit à tous les véhicules motorisés, même pour les riverains."
+                ],
+                correct: 1,
+                expl: "Exact ! La zone de rencontre (20 km/h, « naked streets ») donne la priorité aux piétons sur la chaussée (sauf tramway) et instaure le double-sens cyclable de droit."
+            },
+            {
+                q: "8. Selon l'étude sur le Contrat d'Axe de la ligne E du tramway à Grenoble, quel est l'objectif principal de ce dispositif ?",
+                options: [
+                    "Construire une nouvelle autoroute parallèle à la ligne de tramway.",
+                    "Synchroniser les calendriers d'habitat et de transport en intensifiant l'urbanisation dans un fuseau autour des stations.",
+                    "Remplacer le Plan de Mobilité par un document rédigé par l'État."
+                ],
+                correct: 1,
+                expl: "Bravo ! Le Contrat d'Axe est un outil local négocié qui couple l'investissement tramway à une programmation de logements (6 110 logements) dans un fuseau d'intensification urbaine."
+            }
+        ];
+
+        let quizScore = 0;
+        const answeredSet = new Set();
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, idx) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200" id="q-card-${idx}">
+                    <p class="font-bold text-sm text-slate-900 mb-3">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="answerQuiz(${idx}, ${oIdx})" id="q-${idx}-opt-${oIdx}" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 text-xs sm:text-sm text-slate-700 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q-expl-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (answeredSet.has(qIdx)) return;
+            answeredSet.add(qIdx);
+
+            const item = quizQuestions[qIdx];
+            const isCorrect = (oIdx === item.correct);
+            if (isCorrect) quizScore++;
+
+            // Colorer les boutons
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === item.correct) {
+                    btn.className = 'w-full text-left px-3.5 py-2.5 rounded-lg bg-emerald-100 border border-emerald-400 text-xs sm:text-sm text-emerald-950 font-bold';
+                } else if (idx === oIdx && !isCorrect) {
+                    btn.className = 'w-full text-left px-3.5 py-2.5 rounded-lg bg-rose-100 border border-rose-400 text-xs sm:text-sm text-rose-950 font-medium line-through';
+                } else {
+                    btn.className = 'w-full text-left px-3.5 py-2.5 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-400';
+                }
+            });
+
+            const explBox = document.getElementById(`q-expl-${qIdx}`);
+            explBox.classList.remove('hidden');
+            explBox.className = isCorrect
+                ? 'mt-3 p-3 rounded-lg text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900'
+                : 'mt-3 p-3 rounded-lg text-xs leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+            explBox.innerHTML = (isCorrect ? '✅ ' : '❌ ') + item.expl;
+
+            document.getElementById('quiz-score').textContent = `Score : ${quizScore} / ${quizQuestions.length}`;
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            answeredSet.clear();
+            document.getElementById('quiz-score').textContent = `Score : 0 / ${quizQuestions.length}`;
+            renderQuiz();
+        }
+
+        // --- 10. GLOSSAIRE & AUTEURS (PAGE 6) ---
+        const glossaryItems = [
+            { term: "AOM / AOTU", cat: "Sigle", def: "Autorité Organisatrice de la Mobilité (remplace l'AOTU depuis la loi MAPTAM 2014). Organise les TC urbains/non-urbains et les mobilités partagées/actives sur son RT-AOM." },
+            { term: "BTT & Zahavi", cat: "Concept", def: "Budget-Temps de Transport (somme des temps de déplacement/jour). Conjecture de Zahavi : stabilité historique à ~55 min/j (montée à 62 min en 2019)." },
+            { term: "CVCB", cat: "Aménagement", def: "Chaussée à Voie Centrale Banalisée : chaussée étroite sans marquage axial avec bandes latérales pour cyclistes sur lesquelles les voitures peuvent se rabattre pour croiser." },
+            { term: "Dupuy (Gabriel)", cat: "Auteur", def: "Auteur de 'Les territoires de l'automobile' et 'La dépendance automobile'. Théorise le système automobile (auxiliaires, effet de club) et mesure la dépendance par le différentiel d'accessibilité." },
+            { term: "EDA", cat: "Méthode", def: "Études Détaillées d'Accidents (LMA Salon-de-Provence). Enquêtes pluridisciplinaires (psy + techniciens) en temps réel avec les secours pour comprendre les mécanismes d'accidents." },
+            { term: "EMC² / EMD / ENTD", cat: "Enquêtes", def: "ENTD/EMP = enquêtes nationales (INSEE). EMD = Enquête Ménages-Déplacements locale (CERTU). EMC² = Enquête Mobilité Certifiée Cerema (méthode unifiée depuis 2018)." },
+            { term: "ESPARR", cat: "Étude", def: "Cohorte de suivi sur 5 ans de 1 372 victimes d'accidents dans le Rhône (M. Hours, 2014). Montre les lourdes conséquences sanitaires, professionnelles et familiales (aidants)." },
+            { term: "Faivre d'Arcier (Bruno)", cat: "Auteur", def: "Auteur du 'modèle spatial de dissuasion progressive' (1992) : hiérarchisation de la voirie filtrant le trafic extérieur vs local selon sa légitimité à accéder au centre." },
+            { term: "Fleury (Dominique)", cat: "Auteur", def: "Modèle de macro-régulation et micro-régulation (1998) reliant 5 niveaux d'action (Urbanisme → Équipement) aux comportements et à l'analyse de l'accident. Projets COST C6 / SEGUR." },
+            { term: "Illitch (Ivan)", cat: "Auteur", def: "Concept de 'monopole radical' de l'automobile : en améliorant ses propres conditions d'usage, la voiture détériore celles des autres modes et s'impose sans alternative." },
+            { term: "LOM (2019)", cat: "Loi", def: "Loi d'Orientation des Mobilités. Transforme le PDU en Plan de Mobilité (PDM, 2021), élargit les compétences AOM et renforce l'obligation d'aménagements cyclables (Art. 61)." },
+            { term: "MAIS1+ / MAIS3+", cat: "Indicateur", def: "Maximum Abbreviated Injury Scale : échelle médicale de gravité lésionnelle. MAIS1+ = tout blessé ; MAIS3+ = blessé grave (utilisé dans les estimations capture-recapture)." },
+            { term: "P+R / PE", cat: "Aménagement", def: "Parc Relais (articule Voiture et TC) / Pôle d'Échanges (articule plusieurs réseaux de TC). Étudiés par Cyprien Richer (2007) comme nœuds techniques et lieux urbains." },
+            { term: "Summala et al. (1996)", cat: "Auteur", def: "Étude à Helsinki montrant le biais de balayage visuel sélectif des conducteurs tournant à droite qui oublient de regarder les cyclistes venant de leur droite sur piste bidirectionnelle." },
+            { term: "TCSP", cat: "Transport", def: "Transport Collectif en Site Propre (Métro, Tramway, BHNS). 19% de l'offre km mais 55% des voyages : seules lignes financièrement rentables." },
+            { term: "Van Elslande (Pierre)", cat: "Auteur", def: "Modèle systémique élémentaire Humain–Véhicule–Environnement (H-V-E, 2002) et travaux sur la réduction du focus attentionnel (effet tunnel) avec la vitesse." },
+            { term: "Versement Mobilité", cat: "Finance", def: "Ex-Versement Transport. Imposition sur la masse salariale (>9 salariés) perçue par l'URSSAF, plafonnée selon la taille d'agglo et la présence d'un TCSP (jusqu'à 1,75% en province, 2,6% à Paris)." },
+            { term: "Woonerf", cat: "Aménagement", def: "« Cour résidentielle » née à Delft (Pays-Bas), inspiratrice des zones de rencontre : la fonction habitat prime sur la circulation, piétons et vélos sont prioritaires." }
+        ];
+
+        function renderGlossary(list) {
+            const grid = document.getElementById('glossary-grid');
+            grid.innerHTML = list.map(item => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-bold text-sm text-slate-900">${item.term}</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold uppercase">${item.cat}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${item.def}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase().trim();
+            const filtered = glossaryItems.filter(i =>
+                i.term.toLowerCase().includes(q) ||
+                i.def.toLowerCase().includes(q) ||
+                i.cat.toLowerCase().includes(q)
+            );
+            renderGlossary(filtered);
+        }
+
+        // --- INITIALISATION AU CHARGEMENT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initChartsForPage(1);
+            calcVM();
+            updateSpeedLab();
+            updateCerema();
+            renderQuiz();
+            renderGlossary(glossaryItems);
+        });
+    </script>
+</body>
+</html>
